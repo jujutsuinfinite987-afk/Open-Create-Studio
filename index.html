@@ -105,6 +105,65 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 .mc{background:var(--b2);border:2px solid var(--b3);border-radius:10px;padding:16px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:600}
 .mc:hover{border-color:var(--ac);background:var(--b3)}.mc small{font-weight:400;color:var(--mu)}
 #w.fc{aspect-ratio:298/190;overflow:hidden}#w.fc canvas{transform-origin:0 0;transform:scale(4.2081) translate(-38.118%,-1.196%)}
+
+/* ===== v2: adaptável, painel redimensionável, menu novo ===== */
+html,body{height:100%!important}
+body{position:fixed;inset:0;width:100%}
+#vp{min-height:70px!important}
+#dk{position:relative}
+#rs{flex:none;height:20px;display:flex;align-items:center;justify-content:center;cursor:ns-resize;touch-action:none;background:var(--b2);border-bottom:1px solid var(--ln)}
+#rs i{width:48px;height:5px;border-radius:3px;background:var(--mu);opacity:.7;transition:.15s}
+#rs:hover i,#rs.drag i{background:var(--ac);opacity:1;width:64px}
+@media(pointer:coarse){#rs{height:30px}#rs i{height:6px;width:56px}}
+html[data-rm=row] #rs{position:absolute;left:-9px;top:0;bottom:0;width:18px;height:auto;z-index:5;cursor:ew-resize;background:none;border:0}
+html[data-rm=row] #rs i{width:5px;height:48px}
+html[data-rm=row] #rs:hover i,html[data-rm=row] #rs.drag i{width:5px;height:64px}
+body.dragging{cursor:grabbing}body.dragging *{user-select:none!important}
+#osb,#ocsBack{text-decoration:none;color:inherit}
+#osb{background:color-mix(in srgb,var(--ok) 30%,transparent)}
+@media(max-width:420px){#osb span{display:none}}
+@media(max-height:480px){#sb{display:none}#tb{height:34px}}
+@media(max-width:340px){.gp{padding:3px 4px}.rbtn{width:48px}}
+/* menu */
+#mn{background:radial-gradient(120% 80% at 50% 0,#2b4577 0,#141c31 55%,#0a0e19 100%);justify-content:flex-start;align-items:stretch;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+.mw{width:min(720px,100%);margin:auto;display:flex;flex-direction:column;gap:18px;text-align:center}
+.mt .logo{width:68px;height:68px;margin:0 auto 8px;border-radius:20px;display:grid;place-items:center;font-size:36px;background:linear-gradient(135deg,#0d99ff,#7c6cff);box-shadow:0 8px 28px #0d99ff55}
+#mn h1{background:linear-gradient(90deg,#fff,#9cc9ff);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.5px}
+#mn .mt p{margin-top:4px;font-size:13px}
+#mn .sec{text-align:left;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--mu);margin:0 4px -6px}
+.mg{width:100%;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.mc{--c:#4da3ff;position:relative;min-height:128px;justify-content:center;gap:6px;border-radius:18px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 26%,#1b2033),#141827 75%);transition:transform .15s,box-shadow .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+.mc:hover,.mc:focus-visible{transform:translateY(-3px);border-color:var(--c);box-shadow:0 10px 26px color-mix(in srgb,var(--c) 35%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 34%,#1b2033),#141827 75%)}
+.mc:active{transform:scale(.97)}
+.mc .mi{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 30%,#0000);color:#fff;margin-bottom:2px}
+.mc span:not(.mi){font-size:16px}
+.mc small{font-size:11.5px}
+.mf{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.mf .btn{padding:11px 18px;border-radius:12px;font-weight:600;text-decoration:none;color:#fff;display:inline-flex;align-items:center;gap:6px}
+.mf .lk{background:linear-gradient(#1fa062,#0e6a40)}
+.mf .btn:not(.lk):not(.p){background:var(--b3)}
+.ms{align-self:center;font-size:12px;color:var(--mu);background:#0006;border:1px solid var(--ln);padding:5px 12px;border-radius:999px}
+@media(max-width:380px){.mg{grid-template-columns:1fr 1fr;gap:8px}.mc{min-height:110px}}
+@media(max-height:460px){.mw{gap:10px}.mt .logo{display:none}.mc{min-height:90px;padding:10px 6px}}
+
+#lg{position:fixed;inset:0;z-index:60;background:#000b;display:none;align-items:center;justify-content:center;padding:12px}#lg.on{display:flex}
+#lg>div{width:min(400px,100%);max-height:100%;overflow:auto;background:linear-gradient(#232a40,#171b2b);border:1px solid var(--b3);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px #000a}
+#lg h2{margin:0;font-size:20px}#lg p{margin:0;color:var(--mu)}
+#lg label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mu)}
+#lg input[type=text],#lg input[type=password]{background:var(--b0);border:1px solid var(--ln);border-radius:10px;padding:11px;color:var(--tx);font-size:16px;user-select:text;-webkit-user-select:text}
+#lg .row{display:flex;gap:8px;flex-wrap:wrap}#lg .row .btn{flex:1;text-align:center;text-decoration:none;color:#fff;border-radius:10px;padding:11px}
+#lg .lk{background:linear-gradient(#1fa062,#0e6a40)}#lg .er{color:#ff8b8b;min-height:1.2em}#lg .ok{color:#6be6a4}
+#lg .gm{font-size:30px;font-weight:700;text-align:center;padding:10px;background:#0006;border-radius:12px}
+
+#lj{position:fixed;inset:0;z-index:61;background:#000b;display:none;align-items:center;justify-content:center;padding:12px}#lj.on{display:flex}
+#lj>div{width:min(440px,100%);max-height:100%;overflow:auto;background:linear-gradient(#232a40,#171b2b);border:1px solid var(--b3);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 60px #000a}
+#lj h2{margin:0;font-size:20px}#lj p{margin:0;color:var(--mu);font-size:12px}
+#lj .gm{font-size:22px;font-weight:700;text-align:center;padding:8px;background:#0006;border-radius:12px}
+#lj .it{display:flex;align-items:center;gap:10px;background:#0004;border:1px solid var(--ln);border-radius:12px;padding:10px}#lj .it>span{font-size:24px}#lj .it>div{flex:1}#lj .it b{display:block}#lj .it small{color:var(--mu)}
+#lj .btn{background:var(--b3);border:0;border-radius:10px;padding:10px 12px;cursor:pointer;color:#fff;text-align:center;text-decoration:none}#lj .btn.p{background:var(--ac)}#lj .lk{background:linear-gradient(#1fa062,#0e6a40)}
+#lj .row{display:flex;gap:8px;flex-wrap:wrap}#lj .row .btn{flex:1}
+#lj textarea{background:var(--b0);border:1px solid var(--ln);border-radius:10px;padding:10px;color:var(--tx);font-size:16px;min-height:80px;user-select:text;-webkit-user-select:text}
+#lj .er{color:#ff8b8b}#lj .ok{color:#6be6a4}#lj .av{background:#3a1d1d;border:1px solid #a33;border-radius:12px;padding:10px;color:#ffb3b3;font-size:13px}
 </style>
 </head>
 <body>
@@ -112,13 +171,14 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
  <button class="tbb" data-a="m:file">Arquivo ▾</button><b>Skin Studio</b><button class="tbb" id="mdb" data-a="menu">Modo ▾</button>
  <button class="tbb on" data-tab="home">Início</button><button class="tbb" data-tab="skin">Pele</button>
  <button class="tbb" data-a="undo" id="bu" title="Desfazer (Ctrl+Z)"></button><button class="tbb" data-a="redo" id="br" title="Refazer (Ctrl+Y)"></button>
- <button class="tbb" id="ocsb" style="margin-left:auto" title="Conexão com o Open Sea">🔗 Desconectado</button><button class="tbb" data-a="cfg" title="Configurações da engine" style="font-size:17px">⚙</button>
- <button class="tbb" id="exb" data-a="export">Exportar</button>
+ <a class="tbb" id="osb" style="margin-left:auto" data-os href="https://jujutsuinfinite987-afk.github.io/Open-Sea/" title="Voltar ao Open Sea">⚓<span> Open Sea</span></a><button class="tbb" id="gmb" style="display:none" title="Seus diamantes no Open Sea (toque para atualizar)">💎 …</button><button class="tbb" id="ljb" title="Encomendar peças com 💎">🛒<span> Loja</span></button><button class="tbb" id="ocsb"  title="Conexão com o Open Sea">🔗 Desconectado</button><button class="tbb" data-a="cfg" title="Configurações da engine" style="font-size:17px">⚙</button>
+ <button class="tbb" id="exb" data-a="export">Enviar ao jogo</button>
 </div>
 <div id="rb"></div>
 <main>
  <div id="vp"><div id="hint"></div></div>
  <aside id="dk" data-d="ex">
+  <div id="rs" role="separator" aria-label="Redimensionar painel (arraste; toque duplo alterna)" tabindex="0"><i></i></div>
   <div id="dt"><button data-d="ex" class="on">Explorador</button><button data-d="pr">Propriedades</button><button data-d="sk">Pele</button></div>
   <section id="ex"><div class="hd">Explorador</div><div id="tree"></div></section>
   <section id="pr"><div class="hd">Propriedades</div><div id="props"></div></section>
@@ -130,7 +190,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 <div id="mn"></div>
 <div id="cfg"><div><div class="ch"><b>⚙ Configurações da Engine</b><button class="btn" id="cfx">✕</button></div><div id="ct"></div><div id="cb"></div><div class="cf"><button class="btn" id="crs">Restaurar padrão</button><button class="btn p" id="cok">Concluir</button></div></div></div>
 <input type="file" id="fo" accept=".json" hidden><input type="file" id="im" accept="image/*" hidden>
-<div id="ex2"><div>
+<div id="ex2" style="display:none!important"><div>
  <b>Exportar para o jogo</b>
  <div style="display:flex;gap:8px"><input type="text" id="nm" value="minha_roupa" style="flex:1"><button class="btn p" id="go">Gerar</button></div>
  <textarea id="out" readonly></textarea>
@@ -139,7 +199,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
  <div style="border-top:1px solid var(--ln);padding-top:10px;display:flex;flex-direction:column;gap:8px">
   <b>🏴‍☠️ Oficina do Open Sea</b>
   <small id="ocsInfo" style="color:var(--mu)"></small>
-  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn p" id="ocsSend">Enviar rascunho para a Oficina</button><a class="btn" id="ocsBack" style="display:none;text-decoration:none;color:inherit">← Voltar ao Open Sea</a></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn p" id="ocsSend">Publicar no catálogo</button><a class="btn" id="ocsBack" data-os href="https://jujutsuinfinite987-afk.github.io/Open-Sea/" style="text-decoration:none;color:inherit">← Voltar ao Open Sea</a></div>
  </div>
 </div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -148,7 +208,7 @@ const $=s=>document.querySelector(s),T=THREE,D2R=Math.PI/180,RN=1024,N0=1254,V3=
 const RC={h:[478,15,776,205],ar:[19,215,305,600],as:[320,215,420,600],t:[421,215,832,702],als:[833,215,933,600],al:[948,215,1235,600],lr:[318,765,602,1220],ll:[652,765,936,1220]};
 function REMAP(g,i,RC){const N=1254,uv=g.attributes.uv,a=uv.array,o=g.userData.u0||(g.userData.u0=a.slice());
 const M=(j,r,m)=>{let[x,y,X,Y]=r;if(m==1)Y=y+6;if(m==2)y=Y-6;a[j*2]=(x+o[j*2]*(X-x))/N;a[j*2+1]=1-(y+(1-o[j*2+1])*(Y-y))/N};
-for(let j=0;j<uv.count;j++){let r,m=0;if(i==1)r=RC.h;else{const n=j>>2;m=n==2?1:n==3?2:0;r=i==0?RC.t:i==2?(n==0?RC.as:RC.ar):i==3?(n==1?RC.als:RC.al):i==4?RC.lr:RC.ll}M(j,r,m)}
+for(let j=0;j<uv.count;j++){let r,m=0;if(i==1)r=RC.h;else{const n=j>>2;m=n==2?1:n==3?2:0;r=i==0?RC.t:i==2?(n==0?RC.as:RC.ar):i==3?(n==1?RC.als:RC.al):i==4?RC.lr:RC.ll;if(m==0&&r!==RC.as&&r!==RC.als){const[x,y,X,Y]=r,w=X-x;r=n==4?[x,y,x+w*.4,Y]:n==5?[x+w*.4,y,x+w*.8,Y]:[x+w*.8,y,X,Y]}}M(j,r,m)}
 uv.needsUpdate=true}
 function GEO(T,t){switch(t){
  case'box':return new T.BoxGeometry(1,1,1);
@@ -175,7 +235,7 @@ const PRESETS={
  'Cinto':[['box',[2.16,.2,1.16],[0,-.55,0],0,'#1B2A35']],
  'Ombreiras':[['sph',[.9,.9,.9],[0,1,0],2,'#E29B40'],['sph',[.9,.9,.9],[0,1,0],3,'#E29B40']]
 };
-const IC={select:'<path d="M6 3l12 8-5.5 1.5L10 18z" fill="currentColor"/>',move:'<path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/>',scale:'<rect x="4" y="11" width="9" height="9"/><path d="M13 11l7-7M14 4h6v6"/>',rotate:'<path d="M20 12a8 8 0 11-3-6.2M20 4v4h-4"/>',cube:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/>',person:'<circle cx="12" cy="7" r="3"/><path d="M5 21v-3a7 7 0 0114 0v3z"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/>',mirror:'<path d="M12 3v18M8 7L3 17h5zM16 7l5 10h-5z"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',undo:'<path d="M3 10h11a5 5 0 010 10H9M3 10l5-5M3 10l5 5"/>',redo:'<path d="M21 10H10a5 5 0 000 10h5M21 10l-5-5M21 10l-5 5"/>',pen:'<path d="M4 20l1-4L16 5l3 3L8 19z"/>',erase:'<path d="M4 16l9-9 6 6-6 6H8zM9 20h11"/>',fill:'<path d="M5 12l7-7 7 7-7 7zM19 15c1.5 2 1.5 3 0 4s-3 0-1.5-4z"/>',pick:'<path d="M14 4l6 6-3 1-8 8H5v-4l8-8zM13 7l4 4"/>',grid:'<path d="M4 4h16v16H4zM4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/>',focus:'<circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M4 18l5-5 4 4 3-3 4 4"/>',reset:'<path d="M4 12a8 8 0 108-8H7M7 4L4 7l3 3"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="1"/><path d="M8 11V8a4 4 0 018 0v3"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',sphere:'<circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="8" ry="3"/>',cylinder:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 2 3 3 7 3s7-1 7-3V6"/>',wedge:'<path d="M4 18L20 18 4 6zM4 6v12"/>',cone:'<path d="M12 3L4 19h16zM4 19c0 2 3.5 3 8 3s8-1 8-3"/>',ring:'<ellipse cx="12" cy="12" rx="9" ry="5"/><ellipse cx="12" cy="12" rx="4" ry="2"/>',tube:'<ellipse cx="12" cy="6" rx="6" ry="2.5"/><path d="M6 6v12M18 6v12M6 18c0 3 12 3 12 0"/>',hemi:'<path d="M4 16a8 8 0 0116 0zM4 16c0 2 3.5 3 8 3s8-1 8-3"/>'};
+const IC={ghost:'<path d="M5 20v-9a7 7 0 0114 0v9l-3-2-2 2-2-2-2 2-2-2z"/><circle cx="9.5" cy="11" r="1" fill="currentColor"/><circle cx="14.5" cy="11" r="1" fill="currentColor"/>',select:'<path d="M6 3l12 8-5.5 1.5L10 18z" fill="currentColor"/>',move:'<path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/>',scale:'<rect x="4" y="11" width="9" height="9"/><path d="M13 11l7-7M14 4h6v6"/>',rotate:'<path d="M20 12a8 8 0 11-3-6.2M20 4v4h-4"/>',cube:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/>',person:'<circle cx="12" cy="7" r="3"/><path d="M5 21v-3a7 7 0 0114 0v3z"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/>',mirror:'<path d="M12 3v18M8 7L3 17h5zM16 7l5 10h-5z"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',undo:'<path d="M3 10h11a5 5 0 010 10H9M3 10l5-5M3 10l5 5"/>',redo:'<path d="M21 10H10a5 5 0 000 10h5M21 10l-5-5M21 10l-5 5"/>',pen:'<path d="M4 20l1-4L16 5l3 3L8 19z"/>',erase:'<path d="M4 16l9-9 6 6-6 6H8zM9 20h11"/>',fill:'<path d="M5 12l7-7 7 7-7 7zM19 15c1.5 2 1.5 3 0 4s-3 0-1.5-4z"/>',pick:'<path d="M14 4l6 6-3 1-8 8H5v-4l8-8zM13 7l4 4"/>',grid:'<path d="M4 4h16v16H4zM4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/>',focus:'<circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M4 18l5-5 4 4 3-3 4 4"/>',reset:'<path d="M4 12a8 8 0 108-8H7M7 4L4 7l3 3"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="1"/><path d="M8 11V8a4 4 0 018 0v3"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',sphere:'<circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="8" ry="3"/>',cylinder:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 2 3 3 7 3s7-1 7-3V6"/>',wedge:'<path d="M4 18L20 18 4 6zM4 6v12"/>',cone:'<path d="M12 3L4 19h16zM4 19c0 2 3.5 3 8 3s8-1 8-3"/>',ring:'<ellipse cx="12" cy="12" rx="9" ry="5"/><ellipse cx="12" cy="12" rx="4" ry="2"/>',tube:'<ellipse cx="12" cy="6" rx="6" ry="2.5"/><path d="M6 6v12M18 6v12M6 18c0 3 12 3 12 0"/>',hemi:'<path d="M4 16a8 8 0 0116 0zM4 16c0 2 3.5 3 8 3s8-1 8-3"/>'};
 const SHI={box:'cube',sph:'sphere',cyl:'cylinder',prism:'wedge',cone:'cone',hemi:'hemi',tor:'ring',tube:'tube'};
 const ic=(n,s=20)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[n]||''}</svg>`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -203,7 +263,10 @@ const tex={set needsUpdate(v){if(v){compose();vt.needsUpdate=true}}};
 function compose(){vx.clearRect(0,0,RN,RN);paintBase(vx);vx.drawImage(at,0,0)}
 function paintBase(c){const k=RN/N0,f=(r,col)=>{c.fillStyle=col;c.fillRect(r[0]*k,r[1]*k,(r[2]-r[0])*k,(r[3]-r[1])*k)};f(RC.t,'#0D69AC');for(const r of['ar','as','al','als'])f(RC[r],'#F5CD30');f(RC.lr,'#A4BD47');f(RC.ll,'#A4BD47')}
 function baseSkin(){cx.clearRect(0,0,RN,RN);const k=RN/N0,h=RC.h;cx.fillStyle='#F5CD30';cx.fillRect(h[0]*k,h[1]*k,(h[2]-h[0])*k,(h[3]-h[1])*k);cx.drawImage(FACE,h[0]*k,h[1]*k,(h[2]-h[0])*k,(h[3]-h[1])*k);tex.needsUpdate=true}
-function guides(){gx.clearRect(0,0,RN,RN);if(!S.guides)return;gx.strokeStyle='#ffffffaa';gx.setLineDash([4,3]);gx.lineWidth=2;const k=RN/N0;for(const r of mreg())gx.strokeRect(r[0]*k,r[1]*k,(r[2]-r[0])*k,(r[3]-r[1])*k)}
+function guides(){gx.clearRect(0,0,RN,RN);if(!S.guides)return;const k=RN/N0,keys=MODES[S.mode]?MODES[S.mode].reg:Object.keys(RC);gx.lineWidth=2;gx.font='bold '+Math.round(RN/46)+'px sans-serif';gx.textAlign='center';
+ for(const n of keys){const r=RC[n],x0=r[0]*k,y0=r[1]*k,w=(r[2]-r[0])*k,h=(r[3]-r[1])*k;gx.setLineDash([4,3]);gx.strokeStyle='#ffffffaa';gx.strokeRect(x0,y0,w,h);
+  if(n=='h'||n=='as'||n=='als')continue;gx.strokeStyle='#ffd23fcc';for(const f of[.4,.8]){gx.beginPath();gx.moveTo(x0+w*f,y0);gx.lineTo(x0+w*f,y0+h);gx.stroke()}
+  if(w*.4>60)for(const[f,t]of[[.2,'Frente'],[.6,'Costas'],[.9,'Lado']]){gx.lineWidth=4;gx.strokeStyle='#000a';gx.strokeText(t,x0+w*f,y0+h/2);gx.lineWidth=2;gx.fillStyle='#fff';gx.fillText(t,x0+w*f,y0+h/2)}}}
 
 /* ===== estado ===== */
 const S={tab:'home',tool:'select',sel:null,rig:-1,pieces:[],undo:[],redo:[],space:'world',snM:.1,snR:15,color:'#0D69AC',pcol:'#ff3b30',brush:10,mode:"acess",cat:"acess",started:false,guides:true,skin:false,hist:[],cl:new Set};
@@ -318,7 +381,7 @@ new ResizeObserver(fit).observe(vp);addEventListener('resize',fit);
 const ptrs=new Map();let G=null,pd0=0,pc0=null;
 const pdist=()=>{const[a,b]=[...ptrs.values()];return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)},pcen=()=>{const[a,b]=[...ptrs.values()];return{x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2}};
 function pick(e){ray(e);const objs=[...rig.meshes,...S.pieces.filter(o=>o.v!==false&&!o.lk&&inMode(o)).map(o=>o.obj)],h=rc.intersectObjects(objs,false)[0];if(!h)return null;const o=h.object.userData.pc;return o?{pc:o}:{rig:1,i:rig.meshes.indexOf(h.object),uv:h.uv}}
-const BR=['pen','erase','fill','pick'];
+const BR=['pen','erase','ghost','fill','pick'],BRS=['pen','erase','ghost'];
 vp.addEventListener('contextmenu',e=>e.preventDefault());
 vp.addEventListener('pointerdown',e=>{vp.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,e);hidePop();
  if(ptrs.size==2){pd0=pdist();pc0=pcen();G=null;if(D){tint(D.m,false);D=null}return}
@@ -338,7 +401,7 @@ vp.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(
  if(G.pan){pan(dx,dy);return}
  if(G.mvo){const o=G.mvo,pw=wpos(o),k=2*cam.position.distanceTo(pw)*Math.tan(cam.fov*D2R/2)/vp.clientHeight,r=new V3().setFromMatrixColumn(cam.matrixWorld,0),u=new V3().setFromMatrixColumn(cam.matrixWorld,1);
   if(!o.lk){const w=pw.clone().addScaledVector(r,dx*k).addScaledVector(u,-dy*k);setWP(o,w);sync()}return}
- if(G.paint&&(S.tool=='pen'||S.tool=='erase')){const h=pick(e);if(h&&h.rig&&okPart(h.i)){const x=h.uv.x*RN,y=(1-h.uv.y)*RN;line(G.px,G.py,x,y,S.tool=='erase');G.px=x;G.py=y;tex.needsUpdate=true}}});
+ if(G.paint&&BRS.includes(S.tool)){const h=pick(e);if(h&&h.rig&&okPart(h.i)){const x=h.uv.x*RN,y=(1-h.uv.y)*RN;line(G.px,G.py,x,y,S.tool!='pen');G.px=x;G.py=y;tex.needsUpdate=true}}});
 function up(e){ptrs.delete(e.pointerId);if(ptrs.size<2)pd0=0;
  if(D){tint(D.m,false);D=null;commit('Transformado');return}
  if(G&&ptrs.size==0){if(G.tap&&G.mv<5&&S.tab=='home')select(null);else if(G.mvo&&G.mv>3)commit('Movido');else if(G.paint)persist();G=null}}
@@ -347,18 +410,21 @@ vp.addEventListener('wheel',e=>{e.preventDefault();rad=Math.min(40,Math.max(3,ra
 
 /* ===== pintura da pele ===== */
 function skSnap(){S.hist.push(cx.getImageData(0,0,RN,RN));if(S.hist.length>25)S.hist.shift();S.skin=true}
-function stamp(x,y,er){if(!inSkin(x,y))return;const s=S.brush,x0=Math.round(x-s/2),y0=Math.round(y-s/2);if(er)cx.clearRect(x0,y0,s,s);else{cx.fillStyle=S.pcol;cx.fillRect(x0,y0,s,s)}}
+let inSym=0;
+function symX(x,y){const k=RN/N0,keys=MODES[S.mode]?MODES[S.mode].reg:Object.keys(RC);for(const n of keys){const r=RC[n],x0=r[0]*k,x1=r[2]*k;if(x<x0||x>x1||y<r[1]*k||y>r[3]*k)continue;let a=x0,b=x1;if(n!='h'&&n!='as'&&n!='als'){const w=x1-x0,c=[[0,.4],[.4,.8],[.8,1]].find(q=>x>=x0+w*q[0]&&x<=x0+w*q[1])||[0,1];a=x0+w*c[0];b=x0+w*c[1]}return a+b-x}return null}
+function stamp(x,y,er){if(!inSkin(x,y))return;const s=S.brush,x0=Math.round(x-s/2),y0=Math.round(y-s/2);if(er)cx.clearRect(x0,y0,s,s);else{cx.fillStyle=S.pcol;cx.fillRect(x0,y0,s,s)}
+ if(S.sym&&!inSym){inSym=1;const m=symX(x,y);if(m!=null&&Math.abs(m-x)>.5)stamp(m,y,er);inSym=0}}
 function line(a,b,c,d,er){const n=Math.max(Math.abs(c-a),Math.abs(d-b))|0||1;for(let i=0;i<=n;i++)stamp(a+(c-a)*i/n,b+(d-b)*i/n,er)}
 function fill(x,y){x|=0;y|=0;const q=mreg().map(r=>r.map(v=>v*RN/N0)).find(r=>x>=r[0]&&x<=r[2]&&y>=r[1]&&y<=r[3]);if(!q)return;const X0=q[0]|0,Y0=q[1]|0,X1=Math.ceil(q[2]),Y1=Math.ceil(q[3]);
  const id=cx.getImageData(0,0,RN,RN),d=new Uint32Array(id.data.buffer),t=d[y*RN+x],h=S.pcol,c=(255<<24|parseInt(h.slice(5,7),16)<<16|parseInt(h.slice(3,5),16)<<8|parseInt(h.slice(1,3),16))>>>0;if(t==c)return;
  const st=[y*RN+x];while(st.length){const p=st.pop(),px=p%RN,py=Math.floor(p/RN);if(p<0||px<X0||px>=X1||py<Y0||py>=Y1||d[p]!=t)continue;d[p]=c;st.push(p-1,p+1,p-RN,p+RN)}cx.putImageData(id,0,0)}
-function act(x,y){const t=S.tool;if(t=='pen'||t=='erase')stamp(x,y,t=='erase');else if(t=='fill')fill(x,y);else if(t=='pick'){const p=cx.getImageData(x|0,y|0,1,1).data;if(p[3]){S.pcol='#'+[p[0],p[1],p[2]].map(v=>v.toString(16).padStart(2,'0')).join('');rib()}}tex.needsUpdate=true}
+function act(x,y){const t=S.tool;if(BRS.includes(t))stamp(x,y,t!='pen');else if(t=='fill')fill(x,y);else if(t=='pick'){const p=cx.getImageData(x|0,y|0,1,1).data;if(p[3]){S.pcol='#'+[p[0],p[1],p[2]].map(v=>v.toString(16).padStart(2,'0')).join('');rib()}}tex.needsUpdate=true}
 const c2=e=>{const r=at.getBoundingClientRect();return{x:(e.clientX-r.left)*RN/r.width,y:(e.clientY-r.top)*RN/r.height}};
 const inSkin=(x,y)=>{const k=RN/N0;return mreg().some(r=>x>=r[0]*k&&x<=r[2]*k&&y>=r[1]*k&&y<=r[3]*k)};
 let p2=null;
 at.addEventListener('touchstart',e=>{if(!BR.includes(S.tool))return;const p=c2(e.touches[0]);if(inSkin(p.x,p.y))e.preventDefault()},{passive:false});
 at.onpointerdown=e=>{if(!BR.includes(S.tool))return;const q=c2(e);if(!inSkin(q.x,q.y))return;at.setPointerCapture(e.pointerId);p2=q;skSnap();act(p2.x,p2.y)};
-at.onpointermove=e=>{if(!p2||!(S.tool=='pen'||S.tool=='erase'))return;const p=c2(e);line(p2.x,p2.y,p.x,p.y,S.tool=='erase');p2=p;tex.needsUpdate=true};
+at.onpointermove=e=>{if(!p2||!BRS.includes(S.tool))return;const p=c2(e);line(p2.x,p2.y,p.x,p.y,S.tool!='pen');p2=p;tex.needsUpdate=true};
 at.onpointerup=at.onpointercancel=()=>{if(p2)persist();p2=null};
 
 /* ===== pop-ups ===== */
@@ -372,7 +438,7 @@ const pi=(v,i,l)=>`<div class="pi" data-v="${v}">${i}<span>${l}</span></div>`;
 function palette(el,cur,cb){pop(el,`<div class="pal">${BRICK.map(([n,c])=>`<i data-v="${c}" title="${n}" style="background:${c}"></i>`).join('')}</div><div style="padding:6px"><input type="color" data-cu value="${cur}" style="width:100%;height:34px;background:none;border:0"></div>`,cb)}
 
 /* ===== ferramentas / abas ===== */
-const HINT={select:'Selecionar: toque numa peça · arraste para mover no plano da tela',move:'Mover: arraste as setas (eixo) ou os quadrados (plano)',scale:'Escalar: cubos nas faces · cubo branco = proporcional',rotate:'Girar: arraste os anéis',pen:'Pinte no boneco 3D ou na folha',erase:'Borracha',fill:'Balde de tinta',pick:'Conta-gotas',orbit:'Girar câmera'};
+const HINT={ghost:'Tinta invisível: apaga a cor e mostra a cor do personagem por baixo',select:'Selecionar: toque numa peça · arraste para mover no plano da tela',move:'Mover: arraste as setas (eixo) ou os quadrados (plano)',scale:'Escalar: cubos nas faces · cubo branco = proporcional',rotate:'Girar: arraste os anéis',pen:'Pinte no boneco 3D ou na folha',erase:'Borracha',fill:'Balde de tinta',pick:'Conta-gotas',orbit:'Girar câmera'};
 function setTool(t){S.tool=t;rib();$('#hint').textContent=HINT[t]+' · botão direito/2 dedos: câmera';$('#sn').textContent=`Mover ${S.snM||'—'} · Girar ${S.snR?S.snR+'°':'—'}`}
 function setDock(d){$('#dk').dataset.d=d;document.querySelectorAll('#dt button').forEach(b=>b.classList.toggle('on',b.dataset.d==d))}
 function setTab(t){S.tab=t;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab==t));
@@ -390,9 +456,9 @@ function rib(){let h='';
   +GP('Transformar',B('space','globe',S.space=='world'?'Mundo':'Local')+`<div class="sel">Mover<select data-a="sm">${so([0,.05,.1,.25,.5,1],S.snM,v=>v?v+' stud':'Livre')}</select></div><div class="sel">Girar<select data-a="sr">${so([0,1,5,15,45,90],S.snR,v=>v?v+'°':'Livre')}</select></div>`)
   +GP('Exibir',B('focus','focus','Focar')+B('grid','grid','Grade',grid.visible)+B('shadow','sun','Sombras',R.shadowMap.enabled));
  }else{
-  h=GP('Ferramentas',B('t:pen','pen','Lápis',S.tool=='pen')+B('t:erase','erase','Borracha',S.tool=='erase')+B('t:fill','fill','Balde',S.tool=='fill')+B('t:pick','pick','Conta-gotas',S.tool=='pick')+B('t:orbit','select','Câmera',S.tool=='orbit'))
+  h=GP('Ferramentas',B('t:pen','pen','Lápis',S.tool=='pen')+B('t:erase','erase','Borracha',S.tool=='erase')+B('t:ghost','ghost','Tinta invisível',S.tool=='ghost')+B('t:fill','fill','Balde',S.tool=='fill')+B('t:pick','pick','Conta-gotas',S.tool=='pick')+B('t:orbit','select','Câmera',S.tool=='orbit'))
   +GP('Pincel',`<button class="rbtn" data-a="m:pcol"><span class="sw" style="background:${S.pcol}"></span><span>Cor</span></button><div class="sel">Tamanho<input type="range" data-a="sz" min="1" max="40" value="${S.brush}" style="width:90px"></div>`)
-  +GP('Pele',B('sundo','undo','Desfazer')+B('simg','img','Importar')+B('sreset','reset','Resetar')+B('sgd','grid','Guias',S.guides));
+  +GP('Ajuda',B('sym','mirror','Simetria',S.sym))+GP('Pele',B('sundo','undo','Desfazer')+B('simg','img','Importar')+B('sreset','reset','Resetar')+B('sgd','grid','Guias',S.guides));
  }
  const sx=$('#rb').scrollLeft;$('#rb').innerHTML=h;$('#rb').scrollLeft=sx}
 $('#rb').addEventListener('change',e=>{const a=e.target.dataset.a;if(a=='sm'){S.snM=CFG.snM=+e.target.value;saveCfg();setTool(S.tool)}if(a=='sr'){S.snR=CFG.snR=+e.target.value;saveCfg();setTool(S.tool)}});
@@ -439,13 +505,13 @@ function act_(a,el){
  case'm:col':return palette(el,S.color,(c)=>{S.color=c;if(S.sel){S.sel.c=c;remat(S.sel);commit('Cor alterada')}else rib()});
  case'm:pc':return palette(el,S.sel.c,c=>{S.sel.c=c;remat(S.sel);commit('Cor alterada')});
  case'm:pcol':return palette(el,S.pcol,c=>{S.pcol=c;rib()});
- case'm:file':return pop(el,pi('new','','Novo projeto')+pi('open','','Abrir projeto…')+pi('save','','Salvar projeto (.json)')+pi('exp','','Exportar para o jogo…')+pi('cfg','','Configurações da engine…')+pi('help','','Atalhos de teclado'),v=>{if(v=='new'){if(confirm('Descartar o projeto atual?')){loadData({pieces:[]});say('Novo projeto')}}else if(v=='open')$('#fo').click();else if(v=='save')saveProj();else if(v=='exp')openEx();else if(v=='cfg')openCfg();else alert('Q/1 Selecionar · W/2 Mover · E/3 Escalar · R/4 Girar\nCtrl+Z desfazer · Ctrl+Y refazer · Ctrl+D duplicar\nDelete excluir · F focar · Esc desmarcar\nBotão direito: câmera · Botão do meio/Shift: deslocar · Roda: zoom')});
+ case'm:file':return pop(el,pi('new','','Novo projeto')+pi('save','','Salvar')+pi('exp','','Enviar para o jogo…')+pi('tos','','Termos de Serviço')+pi('cfg','','Configurações da engine…')+pi('help','','Atalhos de teclado'),v=>{if(v=='new'){if(confirm('Descartar o projeto atual?')){loadData({pieces:[]});say('Novo projeto')}}else if(v=='save'){try{localStorage.setItem('skinstudio2',JSON.stringify({pieces:S.pieces.map(strip),skin:S.skin?at.toDataURL():null}));say('Projeto salvo neste aparelho')}catch(e){say('Não consegui salvar')}}else if(v=='exp')openEx();else if(v=='tos')window.abrirTermos();else if(v=='cfg')openCfg();else alert('Q/1 Selecionar · W/2 Mover · E/3 Escalar · R/4 Girar\nCtrl+Z desfazer · Ctrl+Y refazer · Ctrl+D duplicar\nDelete excluir · F focar · Esc desmarcar\nBotão direito: câmera · Botão do meio/Shift: deslocar · Roda: zoom')});
  case'cfg':return openCfg();case'menu':return menu();case'dup':return dup();case'mir':return mirror();case'del':return del();case'undo':return undo();case'redo':return redo();case'export':return openEx();case'focus':return focus();
  case'space':S.space=S.space=='world'?'local':'world';return rib();
  case'grid':CFG.grid=!CFG.grid;saveCfg();applyCfg();return rib();
  case'shadow':CFG.shadow=!CFG.shadow;saveCfg();applyCfg();return rib();
  case'sundo':{const h=S.hist.pop();if(h){cx.putImageData(h,0,0);tex.needsUpdate=true;persist()}return}
- case'simg':return $('#im').click();
+ case'sym':S.sym=!S.sym;rib();say(S.sym?'Simetria ligada: pinta os dois lados juntos':'Simetria desligada');return;case'simg':return $('#im').click();
  case'sreset':skSnap();baseSkin();S.skin=false;persist();return;
  case'sgd':S.guides=!S.guides;guides();return rib()}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!['SELECT','INPUT'].includes(b.tagName))act_(b.dataset.a,b);const t=e.target.closest('[data-tab]');if(t)setTab(t.dataset.tab);const d=e.target.closest('#dt [data-d]');if(d)setDock(d.dataset.d)});
@@ -511,16 +577,24 @@ $('#crs').onclick=()=>{Object.assign(CFG,CD);saveCfg();applyCfg();cfgUI();rib();
 let hov=null;vp.addEventListener('pointermove',e=>{if(D||G||!gz.visible||!CFG.hover){if(hov&&!D){tint(hov,false);hov=null;vp.style.cursor=''}return}ray(e);const h=rc.intersectObjects(hits.filter(vis),false)[0],m=h?h.object:null;if(m!==hov){if(hov)tint(hov,false);if(m)tint(m,true);hov=m;vp.style.cursor=m?'pointer':''}});
 
 /* ===== menu inicial / modos ===== */
-function setMode(m,c){S.mode=m;if(c)S.cat=c;S.started=true;const sk=m!='acess';
+function setMode(m,c){if(m=='acess'&&window.__libAcess&&!window.__libAcess()){window.abrirLoja&&window.abrirLoja();return}S.mode=m;if(c)S.cat=c;S.started=true;const sk=m!='acess';
  $('[data-tab=skin]').style.display=sk?'':'none';$('[data-tab=home]').style.display=sk?'none':'';
  document.querySelectorAll('#dt [data-d]').forEach(b=>b.style.display=((b.dataset.d=='sk')==sk)?'':'none');
  $('#w').classList.toggle('fc',m=='cara');$('#mdb').textContent=(sk?MODES[m].n:CATS[S.cat].n)+' ▾';
  select(null);S.pieces.forEach(place);guides();setTab(sk?'skin':'home');$('#mn').classList.remove('on');say('Modo: '+(sk?MODES[m].n:'Acessório '+CATS[S.cat].n))}
-function menu(st){const C=(a,i,t,s)=>`<button class="mc" data-mm="${a}">${ic(i,30)}<span>${t}</span><small>${s}</small></button>`;
- $('#mn').innerHTML=st=='acess'?`<h1>Acessórios</h1><p>Escolha a categoria</p><div class="mg">${Object.entries(CATS).map(([k,v])=>C('a:'+k,{chapeu:'cone',oculos:'ring',acess:'cube'}[k],v.n,'até '+v.max+' peças')).join('')}</div><button class="btn" data-mm="back">← Voltar</button>`
- :`<h1>Skin Studio</h1><p>O que você vai criar?</p><div class="mg">${C('blusa','person','Camisa','desenhar a textura')+C('calca','tube','Calça','desenhar a textura')+C('cara','sphere','Rosto','desenhar o rosto')+C('acess','cube','Acessórios','peças 3D por categoria')}</div>${S.started?'<button class="btn" data-mm="close">Continuar editando</button>':''}`;
+const OS_URL='https://jujutsuinfinite987-afk.github.io/Open-Sea/';
+function osUrl(){try{const o=JSON.parse(localStorage.getItem('ocs_ponte_v1')||'null');if(o&&/^https?:\/\//.test(o.ret||''))return o.ret}catch(e){}return OS_URL}
+function refreshOs(){document.querySelectorAll('[data-os]').forEach(a=>a.href=osUrl())}
+function menu(st){const C=(a,i,t,s,c)=>`<button class="mc" style="--c:${c}" data-mm="${a}"><span class="mi">${ic(i,30)}</span><span>${t}</span><small>${s}</small></button>`;
+ const AC={chapeu:'#ff6b6b',oculos:'#4da3ff',acess:'#2ecc8f'};
+ const st0=($('#ocsb')&&$('#ocsb').textContent)||'🔗 Desconectado';
+ const foot=`<div class="mf">${st=='acess'?'<button class="btn" data-mm="back">← Voltar</button>':(S.started?'<button class="btn p" data-mm="close">▶ Continuar editando</button>':'')}<a class="btn lk" data-os href="${osUrl()}">⚓ Voltar ao Open Sea</a></div><div class="ms" id="mst">${st0}</div>`;
+ const head=(t,p)=>`<div class="mt"><div class="logo">🎨</div><h1>${t}</h1><p>${p}</p></div>`;
+ $('#mn').innerHTML='<div class="mw">'+(st=='acess'
+  ?head('Acessórios','Escolha a categoria da peça')+`<div class="mg">${Object.entries(CATS).map(([k,v])=>C('a:'+k,{chapeu:'cone',oculos:'ring',acess:'cube'}[k],v.n,'até '+v.max+' peças',AC[k]||'#4da3ff')).join('')}</div>`
+  :head('Skin Studio','Open Create Studio · crie roupas e acessórios para o Open Sea')+`<div class="sec">O que você vai criar?</div><div class="mg">${C('blusa','person','Camisa','desenhar a textura','#4da3ff')+C('calca','tube','Calça','desenhar a textura','#7c6cff')+C('cara','sphere','Rosto','desenhar o rosto','#ffb340')+C('acess','cube','Acessórios','peças 3D por categoria','#2ecc8f')}</div>`)+foot+'</div>';
  $('#mn').classList.add('on')}
-$('#mn').onclick=e=>{const b=e.target.closest('[data-mm]');if(!b)return;const a=b.dataset.mm;if(a=='back')menu();else if(a=='close')$('#mn').classList.remove('on');else if(a=='acess')menu('acess');else if(a.startsWith('a:'))setMode('acess',a.slice(2));else setMode(a)};
+$('#mn').onclick=e=>{const b=e.target.closest('[data-mm]');if(!b)return;const a=b.dataset.mm;if(a=='back')menu();else if(a=='close')$('#mn').classList.remove('on');else if(a=='acess'){if(window.__libAcess&&!window.__libAcess()){window.abrirLoja&&window.abrirLoja();return}menu('acess')}else if(a.startsWith('a:'))setMode('acess',a.slice(2));else setMode(a)};
 
 /* ===== iniciar ===== */
 baseSkin();guides();
@@ -534,20 +608,20 @@ const FBU='https://firestore.googleapis.com/v1/projects/star-super-v2/databases/
 const sv=s=>({stringValue:String(s)}),iv=n=>({integerValue:String(Math.floor(n))}),gv=(f,k)=>{const x=f&&f[k];return x?(x.stringValue!==undefined?x.stringValue:x.integerValue!==undefined?+x.integerValue:undefined):undefined};
 let P=null;
 try{const h=new URLSearchParams(location.hash.slice(1)),n=h.get('ponte');if(n&&/^[a-f0-9]{16,64}$/.test(n)){let ret=h.get('ret')||'';if(!/^https?:\/\//.test(ret))ret='';localStorage.setItem(LK,JSON.stringify({nonce:n,ret}));history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
-const chip=t=>{$('#ocsb').textContent=t},info=(t,bad)=>{const e=$('#ocsInfo');e.textContent=t;e.style.color=bad?'#ff8b8b':'var(--mu)'};
+const chip=t=>{$('#ocsb').textContent=t;const m=$('#mst');if(m)m.textContent=t},info=(t,bad)=>{const e=$('#ocsInfo');e.textContent=t;e.style.color=bad?'#ff8b8b':'var(--mu)'};
 async function conectar(){let o=null;try{o=JSON.parse(localStorage.getItem(LK)||'null')}catch(e){}
  if(!o){chip('🔗 Desconectado');return}
  try{const r=await fetch(`${FBU}/ocs_ponte/${o.nonce}?key=${FKEY}`);if(!r.ok)throw 0;const f=(await r.json()).fields,ts=gv(f,'ts');
   if(Date.now()-ts>PRAZO)throw 0;P={nonce:o.nonce,uid:gv(f,'uid'),nome:gv(f,'nome'),ret:o.ret};chip('🔗 '+P.nome);
   if(P.ret){const b=$('#ocsBack');b.href=P.ret;b.style.display=''}}
  catch(e){P=null;chip('🔗 Desconectado')}}
-const sub=()=>info(P?`Conectado como ${P.nome}. O rascunho vai para a sua conta; a publicação é paga com 💎 dentro do Open Sea (Oficina → Criar e publicar).`:'Desconectado. Abra o Studio pelo botão "Open Create Studio" dentro do Open Sea (com login) para poder enviar.',!P);
+const sub=()=>info(P?`Conectado como ${P.nome}. Publique direto no catálogo, tudo aqui no Studio.`:'Desconectado. Toque em 🔗 no topo e entre com sua conta do Open Sea para poder enviar.',!P);
 function payload(){const m=S.mode,ac=m=='acess',nome=($('#nm').value.trim().slice(0,24))||'Sem nome';
  if(ac){const pcs=S.pieces.filter(o=>inMode(o)&&o.v!==false).slice(0,CATS[S.cat].max).map(o=>({n:String(o.n).slice(0,24),t:o.t,s:o.s.map(fmt),p:o.p.map(fmt),r:o.r.map(v=>+v.toFixed(1)),c:o.c,m:o.m||'',tr:o.tr||0,part:o.part}));
   if(!pcs.length)throw Error('Adicione ao menos 1 peça.');return{v:1,k:'acc',slot:S.cat,n:nome,pcs}}
  if(m=='cara')return{v:1,k:'face',slot:'cara',n:nome,tex:faceImg().toDataURL('image/png')};
  if(!S.skin)throw Error('Pinte a textura antes de enviar.');
- return{v:1,k:'tex',slot:MODES[m].slot,n:nome,tex:crop(MODES[m].reg.map(k=>RC[k])).toDataURL('image/png')}}
+ return{v:1,k:'tex',sep:1,slot:MODES[m].slot,n:nome,tex:crop(MODES[m].reg.map(k=>RC[k])).toDataURL('image/png')}}
 function thumb(){const gvv=gz.visible;gz.visible=false;R.render(sc,cam);const c=document.createElement('canvas');c.width=c.height=160;const g=c.getContext('2d'),w=R.domElement.width,h=R.domElement.height,s=Math.min(w,h);
  g.fillStyle='#88cccc';g.fillRect(0,0,160,160);g.drawImage(R.domElement,(w-s)/2,(h-s)/2,s,s,0,0,160,160);gz.visible=gvv;return c.toDataURL('image/jpeg',.8)}
 async function enviar(){if(!P)return info('Sem conexão com o Open Sea. Abra o Studio pelo jogo (logado).',1);
@@ -558,8 +632,212 @@ async function enviar(){if(!P)return info('Sem conexão com o Open Sea. Abra o S
   body:JSON.stringify({fields:{autor:sv(P.uid),autorNome:sv(P.nome),ponte:sv(P.nonce),slot:sv(d.slot),nome:sv(d.n),d:sv(json),th:sv(thumb()),tam:iv(json.length),ts:iv(Date.now())}})});
   if(!r.ok)throw Error('Firestore '+r.status);info('✔ Rascunho enviado! Volte ao Open Sea → Oficina → Criar e publicar para pagar a publicação.');say('Rascunho enviado')}
  catch(e){info('Falha ao enviar: '+e.message,1)}b.disabled=false}
-$('#ocsSend').onclick=enviar;$('#exb').addEventListener('click',sub);$('#ocsb').onclick=()=>{say(P?'Conectado como '+P.nome:'Abra o Studio pelo Open Sea (logado) para conectar');openEx();sub()};
-conectar().then(sub);
+window.__ocs={payload,thumb,P:()=>P};$('#ocsSend').onclick=enviar;$('#exb').addEventListener('click',sub);$('#ocsb').onclick=()=>{say(P?'Conectado como '+P.nome:'Abra o Studio pelo Open Sea (logado) para conectar');openEx();sub()};
+conectar().then(sub);refreshOs();
+})();
+
+/* ===== painel inferior/lateral redimensionável ===== */
+(()=>{const dk=document.getElementById('dk'),rs=document.getElementById('rs'),mn=document.querySelector('main'),K='skinstudio_dock',root=document.documentElement;
+let z={};try{z=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}
+const row=()=>getComputedStyle(mn).flexDirection==='row';
+const lim=r=>{const t=r?mn.clientWidth:mn.clientHeight;return[r?200:90,Math.max(r?200:90,t-(r?110:80))]};
+function apply(){const r=row();root.dataset.rm=r?'row':'col';const v=r?z.w:z.h;
+ if(!v){dk.style.flex='';return}const[a,b]=lim(r);dk.style.flex='0 0 '+Math.min(b,Math.max(a,v))+'px'}
+function save(){try{localStorage.setItem(K,JSON.stringify(z))}catch(e){}}
+let drag=false;
+rs.addEventListener('pointerdown',e=>{drag=true;rs.setPointerCapture(e.pointerId);rs.classList.add('drag');document.body.classList.add('dragging');e.preventDefault()});
+rs.addEventListener('pointermove',e=>{if(!drag)return;const r=row(),R=mn.getBoundingClientRect(),[a,b]=lim(r),v=r?R.right-e.clientX:R.bottom-e.clientY;z[r?'w':'h']=Math.round(Math.min(b,Math.max(a,v)));apply()});
+const end=()=>{if(!drag)return;drag=false;rs.classList.remove('drag');document.body.classList.remove('dragging');save()};
+rs.addEventListener('pointerup',end);rs.addEventListener('pointercancel',end);
+rs.addEventListener('dblclick',()=>{const r=row(),k=r?'w':'h',t=r?mn.clientWidth:mn.clientHeight,cur=dk[r?'offsetWidth':'offsetHeight'];z[k]=cur>t*.6?Math.round(t*(r?.34:.44)):Math.round(t*.8);apply();save()});
+rs.addEventListener('keydown',e=>{const r=row(),k=r?'w':'h',cur=z[k]||dk[r?'offsetWidth':'offsetHeight'],d=(e.key=='ArrowUp'||e.key=='ArrowLeft')?40:(e.key=='ArrowDown'||e.key=='ArrowRight')?-40:0;if(!d)return;z[k]=cur+d;apply();save();e.preventDefault()});
+new ResizeObserver(apply).observe(mn);addEventListener('orientationchange',()=>setTimeout(apply,200));apply();
+})();
+</script>
+<div id="lg"><div id="lgb"></div></div>
+<script>
+const SCRYPT=(()=>{let Y=function(u){const p=B;p.set(u);for(let E=0;E<8;E+=2)p[4]^=F(p[0]+p[12],7),p[8]^=F(p[4]+p[0],9),p[12]^=F(p[8]+p[4],13),p[0]^=F(p[12]+p[8],18),p[9]^=F(p[5]+p[1],7),p[13]^=F(p[9]+p[5],9),p[1]^=F(p[13]+p[9],13),p[5]^=F(p[1]+p[13],18),p[14]^=F(p[10]+p[6],7),p[2]^=F(p[14]+p[10],9),p[6]^=F(p[2]+p[14],13),p[10]^=F(p[6]+p[2],18),p[3]^=F(p[15]+p[11],7),p[7]^=F(p[3]+p[15],9),p[11]^=F(p[7]+p[3],13),p[15]^=F(p[11]+p[7],18),p[1]^=F(p[0]+p[3],7),p[2]^=F(p[1]+p[0],9),p[3]^=F(p[2]+p[1],13),p[0]^=F(p[3]+p[2],18),p[6]^=F(p[5]+p[4],7),p[7]^=F(p[6]+p[5],9),p[4]^=F(p[7]+p[6],13),p[5]^=F(p[4]+p[7],18),p[11]^=F(p[10]+p[9],7),p[8]^=F(p[11]+p[10],9),p[9]^=F(p[8]+p[11],13),p[10]^=F(p[9]+p[8],18),p[12]^=F(p[15]+p[14],7),p[13]^=F(p[12]+p[15],9),p[14]^=F(p[13]+p[12],13),p[15]^=F(p[14]+p[13],18);for(let E=0;E<16;E++)u[E]=u[E]+p[E]},dt=function(u,p,E){const q=new Uint32Array(16);q.set(u.subarray((2*E-1)*16,(2*E-1)*16+16));for(let j=0;j<2*E;j++){for(let J=0;J<16;J++)q[J]^=u[j*16+J];Y(q),p.set(q,j*16)}for(let j=0;j<E;j++)u.set(p.subarray(2*j*16,2*j*16+16),j*16),u.set(p.subarray((2*j+1)*16,(2*j+1)*16+16),(j+E)*16)};
+const A=async(u,p,E)=>{const q=await crypto.subtle.importKey("raw",u,"PBKDF2",!1,["deriveBits"]);return new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:p,iterations:1},q,E*8))},B=new Uint32Array(16),F=(u,p)=>u<<p|u>>>32-p,Z=u=>[...u].map(p=>p.toString(16).padStart(2,"0")).join("");async function X(u,p){const E=new TextEncoder,q=16384,j=8,J=32*j,ot=await A(E.encode(u),E.encode(p),128*j),at=new Uint32Array(ot.buffer,ot.byteOffset,J),tt=new Uint32Array(J*q),pt=new Uint32Array(J);for(let Rt=0;Rt<q;Rt++)tt.set(at,Rt*J),dt(at,pt,j);for(let Rt=0;Rt<q;Rt++){const qt=(at[(2*j-1)*16]&q-1)*J;for(let jt=0;jt<J;jt++)at[jt]^=tt[qt+jt];dt(at,pt,j)}return Z(await A(E.encode(u),new Uint8Array(at.buffer,at.byteOffset,128*j),32))}
+return X})();
+
+(()=>{
+const FBU='https://firestore.googleapis.com/v1/projects/star-super-v2/databases/(default)/documents',FKEY='AIzaSyDxnSJSTHuEnmzMZj-z-1YiTEo8cLLGbKk',LK='ocs_ponte_v1';
+const GK=d=>d.purchaseDia!==undefined?'purchaseDia':d.gems!==undefined?'gems':'purchaseDia';
+const sv=s=>({stringValue:String(s)}),iv=n=>({integerValue:String(Math.floor(n))}),hex=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const E=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+let ses=null,gem=null;
+async function carregaSessao(){let o=null;try{o=JSON.parse(localStorage.getItem(LK)||'null')}catch(e){}if(!o||!o.nonce)return null;
+ try{const r=await fetch(`${FBU}/ocs_ponte/${o.nonce}?key=${FKEY}`);if(!r.ok)throw 0;const f=(await r.json()).fields;if(!f.uid)throw 0;return{uid:f.uid.stringValue,nome:(f.nome&&f.nome.stringValue)||f.uid.stringValue}}catch(e){return null}}
+async function lerGemas(){if(!ses)return null;try{const r=await fetch(`${FBU}/Players%201.7/${encodeURIComponent(ses.uid)}?key=${FKEY}`,{cache:'no-store'});if(!r.ok)throw 0;const f=(await r.json()).fields,d=JSON.parse(f.dados.stringValue||'{}');return Math.max(0,Math.floor(+d[GK(d)]||0))}catch(e){return null}}
+const chip=()=>{const b=$('#gmb');if(!b)return;b.style.display=ses?'':'none';b.textContent='💎 '+(gem==null?'…':gem.toLocaleString('pt-BR'))};
+async function atualiza(){gem=await lerGemas();chip();const g=$('#lgg');if(g)g.textContent='💎 '+(gem==null?'indisponível':gem.toLocaleString('pt-BR'))}
+const box=$('#lgb'),lg=$('#lg');
+function tela(){if(ses){box.innerHTML=`<h2>🔗 Conectado</h2><p>Conta do Open Sea: <b>${E(ses.nome)}</b></p><div class="gm" id="lgg">💎 ${gem==null?'…':gem.toLocaleString('pt-BR')}</div><p style="font-size:12px">Os diamantes são lidos da sua conta na nuvem. Se acabou de ganhar ou gastar no jogo, ele salva em alguns segundos: toque em atualizar.</p><div class="row"><button class="btn" id="lga">↻ Atualizar 💎</button><a class="btn lk" data-os href="${osUrl()}">⚓ Abrir Open Sea</a></div><div class="row"><button class="btn" id="lgs">Sair da conta</button><button class="btn" id="lgx">Fechar</button></div>`;
+  $('#lga').onclick=async()=>{$('#lgg').textContent='💎 …';await atualiza()};$('#lgs').onclick=()=>{localStorage.removeItem(LK);location.reload()}}
+ else{box.innerHTML=`<h2>Entrar na sua conta</h2><p>Use o mesmo nome e senha do Open Sea para enviar suas criações e ver seus 💎.</p><label>Nome<input type="text" id="lgn" maxlength="16" autocomplete="username" autocapitalize="off" spellcheck="false"></label><label>Senha<input type="password" id="lgp" maxlength="64" autocomplete="current-password"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="lgv"> Mostrar senha</label><div class="er" id="lge" role="alert"></div><div class="row"><button class="btn p" id="lgi">Entrar</button><button class="btn" id="lgx">Agora não</button></div><div id="lgc" style="display:none"><p>Essa conta não existe ainda. Crie no jogo e depois volte aqui.</p><div class="row"><a class="btn lk" data-os href="${osUrl()}">⚓ Criar conta no Open Sea</a></div></div>`;
+  $('#lgv').onchange=()=>$('#lgp').type=$('#lgv').checked?'text':'password';
+  const go=async()=>{const er=$('#lge'),b=$('#lgi');er.className='er';er.textContent='';$('#lgc').style.display='none';
+   try{const nome=$('#lgn').value.trim().replace(/\s+/g,' '),senha=$('#lgp').value,id=nome.toLowerCase();
+    if(!/^[\p{L}\p{N}_ ]{3,16}$/u.test(nome))throw Error('Nome com 3 a 16 letras, números ou _');if(senha.length<4)throw Error('A senha tem pelo menos 4 caracteres');
+    if(!(window.crypto&&crypto.subtle))throw Error('Abra o Studio por https para entrar');
+    b.disabled=true;er.className='er ok';er.textContent='Verificando…';
+    const r=await fetch(`${FBU}/Players%201.7/${encodeURIComponent(id)}?key=${FKEY}`,{cache:'no-store'});
+    if(r.status==404){er.textContent='';$('#lgc').style.display='';b.disabled=false;return}
+    if(!r.ok)throw Error('Sem conexão com o servidor ('+r.status+')');
+    const f=(await r.json()).fields||{},h=f.h&&f.h.stringValue,sa=f.s&&f.s.stringValue;if(!h||!sa)throw Error('Conta inválida');
+    if(await SCRYPT(senha,sa)!==h)throw Error('Nome ou senha incorretos.');
+    const nonce=hex(24),nm=(f.nome&&f.nome.stringValue)||nome,w=await fetch(`${FBU}/ocs_ponte/${nonce}?key=${FKEY}&currentDocument.exists=false`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{uid:sv(id),nome:sv(nm),ts:iv(Date.now())}})});
+    if(!w.ok)throw Error('Não consegui criar a conexão ('+w.status+')');
+    localStorage.setItem(LK,JSON.stringify({nonce,ret:osUrl()}));er.className='er ok';er.textContent='Bem-vindo, '+nm+'!';setTimeout(()=>location.reload(),500)}
+   catch(e){er.className='er';er.textContent=e.message||'Erro';b.disabled=false}};
+  $('#lgi').onclick=go;$('#lgp').onkeydown=$('#lgn').onkeydown=e=>{if(e.key=='Enter')go()}}
+ $('#lgx').onclick=()=>lg.classList.remove('on')}
+const abrir=()=>{tela();lg.classList.add('on');if(ses)atualiza()};
+window.abrirConta=abrir;
+lg.addEventListener('keydown',e=>e.stopPropagation());lg.addEventListener('click',e=>{if(e.target===lg)lg.classList.remove('on')});
+
+/* ===== LOJA: cada peça tem categoria própria; paga só com 💎 já ganhos/comprados no jogo ===== */
+const LOJA=[
+ {id:'frente',ic:'🖼️',n:'Estampa (parte da frente)',p:50,d:'Estampa no peito/torso, como o decalque do Roblox'},
+ {id:'blusa',ic:'👕',n:'Blusas',p:100,d:'Camiseta, camisa, manga comprida, moletom… qualquer blusa'},
+ {id:'calca',ic:'👖',n:'Calças',p:100,d:'Calças, shorts e sapatos (tudo é a mesma textura)'},
+ {id:'cara',ic:'😀',n:'Carinhas',p:20,d:'Rosto / expressão'},
+ {id:'acess',ic:'✨',n:'Acessórios 3D',p:225,lib:1,d:'Libera os blocos 3D: chapéus, cabelos, óculos, máscaras e peças de corpo. Você mesmo cria e posta.'}];
+let libAc=false;window.__libAcess=()=>libAc;window.abrirLoja=()=>{ljLista();lj.classList.add('on')};
+async function carregaLib(){libAc=false;if(!ses)return;try{const r=await fetch(`${FBU}/ocs_liberados/${encodeURIComponent(ses.uid)}?key=${FKEY}`,{cache:'no-store'});if(r.ok){const f=(await r.json()).fields||{};libAc=!!(f.acess&&f.acess.booleanValue)}}catch(e){}}
+const lj=$('#lj'),ljb=$('#ljb2'),nf2=n=>(+n||0).toLocaleString('pt-BR');
+const ljLista=()=>{ ljb.innerHTML=`<h2>🛒 Loja de encomendas</h2><p>Blusas, calças, carinhas e estampas: nós criamos a peça para você. Acessórios 3D: libera os blocos para você criar. Pagamento só em 💎 (os diamantes são comprados no jogo, nunca aqui).</p>${ses?`<div class="gm">💎 ${gem==null?'…':nf2(gem)}</div>`:'<div class="av">Entre na sua conta do Open Sea para comprar.</div>'}`
+ +LOJA.map(i=>`<div class="it"><span>${i.ic}</span><div><b>${i.n}</b><small>${i.d}</small></div><span style="display:flex;flex-direction:column;gap:4px">${i.lib&&libAc?'<b style="color:#6be6a4">✔ Liberado</b>':`<button class="btn p" data-c="${i.id}">💎 ${nf2(i.p)}</button>`}${i.f?`<button class="btn" data-c="${i.id}" data-f="1">Só frente 💎 ${nf2(i.f)}</button>`:''}</span></div>`).join('')
+ +`<div class="row"><button class="btn" id="ljx">Fechar</button></div>`;
+ $('#ljx').onclick=()=>lj.classList.remove('on');
+ ljb.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const i=LOJA.find(x=>x.id==b.dataset.c);ljCompra(b.dataset.f?{...i,id:i.id+'_frente',n:i.n+' (só a parte da frente)',p:i.f,f:0}:i)})};
+async function ljCompra(i){
+ if(!ses){lj.classList.remove('on');tela();lg.classList.add('on');return}
+ await atualiza();
+ if(i.lib&&libAc){ljLista();return}
+ if(gem==null){ljb.innerHTML=`<h2>${i.ic} ${i.n}</h2><div class="av">Não consegui ler seus diamantes agora. Tente de novo em instantes.</div><div class="row"><button class="btn" id="ljv">Voltar</button></div>`;$('#ljv').onclick=ljLista;return}
+ if(gem<i.p){ljb.innerHTML=`<h2>${i.ic} ${i.n}</h2><div class="av">⚠ Você não tem diamantes suficientes.<br>Preço: 💎 ${nf2(i.p)} · Você tem: 💎 ${nf2(gem)} · Faltam: 💎 ${nf2(i.p-gem)}<br><br>Os diamantes são comprados no jogo, no site oficial do Open Sea.</div><div class="row"><a class="btn lk" data-os href="${osUrl()}" target="_blank" rel="noopener">⚓ Ir ao site oficial</a><button class="btn" id="ljv">Voltar</button></div>`;$('#ljv').onclick=ljLista;return}
+ ljb.innerHTML=`<h2>${i.ic} ${i.n}</h2><div class="gm">💎 ${nf2(i.p)}</div><p>Seu saldo: 💎 ${nf2(gem)} → depois: 💎 ${nf2(gem-i.p)}</p>${i.lib?`<p>${i.d}</p>`:`<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mu)">Como você quer a peça? (cores, estilo, tema…)<textarea id="ljd" maxlength="300"></textarea></label>`}<div class="er" id="lje" role="alert"></div><div class="row"><button class="btn p" id="ljc">Comprar por 💎 ${nf2(i.p)}</button><button class="btn" id="ljv">Voltar</button></div>`;
+ $('#ljv').onclick=ljLista;
+ $('#ljc').onclick=async()=>{const er=$('#lje'),b=$('#ljc');b.disabled=true;er.className='er ok';er.textContent='Processando…';let pago=false,url,orig;
+  try{url=`${FBU}/Players%201.7/${encodeURIComponent(ses.uid)}`;
+   const r=await fetch(`${url}?key=${FKEY}`,{cache:'no-store'});if(!r.ok)throw Error('Falha ao ler a conta ('+r.status+')');
+   const doc=await r.json(),d=JSON.parse(doc.fields.dados.stringValue||'{}'),g=Math.max(0,Math.floor(+d[GK(d)]||0));
+   if(g<i.p){gem=g;chip();return ljCompra(i)}
+   orig=doc.fields.dados.stringValue;d[GK(d)]=g-i.p;
+   const w=await fetch(`${url}?key=${FKEY}&updateMask.fieldPaths=dados&currentDocument.updateTime=${encodeURIComponent(doc.updateTime)}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{dados:sv(JSON.stringify(d))}})});
+   if(!w.ok)throw Error(w.status==400||w.status==409||w.status==412?'Sua conta mudou agora há pouco. Tente de novo.':'Falha ao cobrar ('+w.status+')');
+   pago=true;gem=g-i.p;chip();
+   const id='e'+Date.now().toString(36)+hex(3),dsc=$('#ljd')?$('#ljd').value:'',o=i.lib?await fetch(`${FBU}/ocs_liberados/${encodeURIComponent(ses.uid)}?key=${FKEY}&updateMask.fieldPaths=acess&updateMask.fieldPaths=ts`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{acess:{booleanValue:true},ts:iv(Date.now())}})}):await fetch(`${FBU}/ocs_encomendas/${id}?key=${FKEY}&currentDocument.exists=false`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{uid:sv(ses.uid),nome:sv(ses.nome),item:sv(i.id),itemNome:sv(i.n),preco:iv(i.p),desc:sv(dsc.replace(/[<>]/g,' ').slice(0,300)),st:sv('novo'),ts:iv(Date.now())}})});
+   if(!o.ok)throw Error('ORDEM');
+   if(i.lib)libAc=true;ljb.innerHTML=i.lib?`<h2>✔ Blocos liberados!</h2><p><b>${i.n}</b> pago com 💎 ${nf2(i.p)}. Agora você já pode criar acessórios 3D no Studio.</p><div class="gm">💎 ${nf2(gem)}</div><div class="row"><button class="btn p" id="ljv">Voltar à loja</button></div>`:`<h2>✔ Encomenda feita!</h2><p><b>${i.n}</b> foi paga com 💎 ${nf2(i.p)}. Agora é com a gente: vamos criar a peça para você.</p><div class="gm">💎 ${nf2(gem)}</div><div class="row"><button class="btn p" id="ljv">Voltar à loja</button></div>`;$('#ljv').onclick=ljLista}
+  catch(e){if(pago){try{const r2=await fetch(`${url}?key=${FKEY}`,{cache:'no-store'}),dc=await r2.json(),d2=JSON.parse(dc.fields.dados.stringValue||'{}');d2[GK(d2)]=(+d2[GK(d2)]||0)+i.p;await fetch(`${url}?key=${FKEY}&updateMask.fieldPaths=dados`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{dados:sv(JSON.stringify(d2))}})});gem=d2[GK(d2)];chip()}catch(x){}}
+   er.className='er';er.textContent=pago?'Não consegui concluir a compra; seus 💎 foram devolvidos. Tente de novo.':(e.message||'Erro');b.disabled=false}}}
+$('#ljb').onclick=()=>{ljLista();lj.classList.add('on');if(ses)atualiza().then(()=>{if(lj.classList.contains('on')&&$('#ljx'))ljLista()})};
+lj.addEventListener('click',e=>{if(e.target===lj)lj.classList.remove('on')});
+$('#ocsb').onclick=abrir;$('#gmb').onclick=abrir;
+(async()=>{ses=await carregaSessao();chip();await carregaLib();if(ses){atualiza();setInterval(()=>{if(!document.hidden)atualiza()},45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)atualiza()})}
+ else if(!sessionStorage.getItem('lg_skip')){sessionStorage.setItem('lg_skip','1');setTimeout(abrir,700)}})();
+})();
+</script>
+<style>
+#pb{position:fixed;inset:0;z-index:60;background:#000b;display:none;align-items:center;justify-content:center;padding:12px}#pb.on{display:flex}
+#pb>div{width:min(460px,100%);max-height:100%;overflow:auto;background:linear-gradient(#232a40,#171b2b);border:1px solid var(--b3);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:11px;box-shadow:0 20px 60px #000a}
+#pb h2{margin:0;font-size:20px}#pb p{margin:0;color:var(--mu)}
+#pb label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mu)}
+#pb input,#pb textarea{background:var(--b0);border:1px solid var(--ln);border-radius:10px;padding:10px;color:var(--tx);font:16px system-ui;user-select:text;-webkit-user-select:text;width:100%}
+#pb input[readonly]{opacity:.7}#pb textarea{height:74px;resize:none}
+#pb .tos{max-height:48vh;overflow:auto;background:#0007;border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;color:var(--tx);user-select:text;-webkit-user-select:text}#pb .tos h4{margin:10px 0 3px;color:#9cc9ff}#pb .tos p,#pb .tos ul{margin:0 0 4px;color:#d6d9e0}#pb .tos ul{padding-left:18px}#pb .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#pb .top{display:flex;gap:12px;align-items:center}#pb .top img{width:84px;height:84px;border-radius:12px;object-fit:cover;background:#8cc;flex:none}
+#pb .calc{background:#0007;border:1px solid var(--ln);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:5px;font-size:13px}
+#pb .calc div{display:flex;justify-content:space-between;gap:8px}#pb .calc .rc{color:#6be6a4;font-weight:700;font-size:15px}
+#pb .row{display:flex;gap:8px;flex-wrap:wrap}#pb .row .btn{flex:1;text-align:center;text-decoration:none;color:#fff;border-radius:10px;padding:12px}
+#pb .lk{background:linear-gradient(#1fa062,#0e6a40)}#pb .er{color:#ff8b8b;min-height:1.1em;font-size:12px}#pb .ok{color:#6be6a4}
+</style>
+<div id="pb"><div id="pbb"></div></div>
+<div id="lj"><div id="ljb2"></div></div>
+<script>
+(()=>{
+const FBU='https://firestore.googleapis.com/v1/projects/star-super-v2/databases/(default)/documents',FKEY='AIzaSyDxnSJSTHuEnmzMZj-z-1YiTEo8cLLGbKk',TAXA=.05,MAXB=900000,PMAX=100000,GR=2500;
+const TOS_V='1',tosOk=()=>{try{return localStorage.getItem('ocs_tos')===TOS_V}catch(e){return false}};
+const GK=d=>d.purchaseDia!==undefined?'purchaseDia':d.gems!==undefined?'gems':'purchaseDia';
+const CUSTO={blusa:100,calca:100,cara:20,chapeu:0,oculos:0,acess:0};
+const sv=s=>({stringValue:String(s)}),iv=n=>({integerValue:String(Math.floor(n))});
+const E=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),nf=n=>(+n||0).toLocaleString('pt-BR');
+const pb=document.getElementById('pb'),box=document.getElementById('pbb');
+const slotAtual=()=>S.mode=='acess'?S.cat:MODES[S.mode].slot;
+const TIPOS={chapeu:[['chapeu','Chapéu'],['cabelo','Cabelo'],['chapeu_cabelo','Chapéu + Cabelo']],oculos:[['oculos','Óculos'],['mascara','Máscara']],acess:[['asas','Asas'],['mochila','Mochila'],['capa','Capa'],['cauda','Cauda'],['outro_corpo','Outra peça de corpo']]};
+const nomeCat={blusa:'Camisa',calca:'Calça',cara:'Rosto',chapeu:'Chapéu',oculos:'Óculos',acess:'Corpo'};
+
+function termos(ler){box.innerHTML=`<h2>📜 Termos de Serviço</h2><p style="font-size:12px">Studio e Oficina do Open Sea · versão 1</p><div class="tos">
+<h4>1. Aceite</h4><p>Ao enviar ou publicar qualquer criação você declara que leu e concorda com estes termos.</p>
+<h4>2. Conteúdo proibido</h4><p>É proibido criar, nomear, descrever ou publicar:</p><ul>
+<li><b>Conteúdo +18 e sexual</b>: nudez, roupas ou texturas que simulem corpo nu ou partes íntimas, desenhos ou formas com conotação sexual, fetiches e qualquer insinuação sexual.</li>
+<li><b>Nomes e descrições impróprios</b>: palavras, apelidos, trocadilhos ou códigos que remetam a sexo, pornografia ou partes íntimas, mesmo disfarçados (letras trocadas, espaços, números).</li>
+<li>Ódio, racismo, nazismo, discriminação, assédio ou ameaças.</li>
+<li>Violência gráfica, gore, automutilação ou incentivo a suicídio.</li>
+<li>Drogas, golpes, links, contatos, dados pessoais e propaganda externa.</li>
+<li>Cópia de logotipos, marcas e obras de terceiros sem direito de uso.</li>
+<li>Qualquer conteúdo que envolva ou sexualize menores.</li></ul>
+<h4>3. Zueira e humor</h4><p>Brincadeiras, memes e humor leve são bem-vindos, desde que não caiam em nenhuma regra acima. Na dúvida, não publique.</p>
+<h4>4. Moderação</h4><p>Todo item pode ser analisado, reprovado ou removido a qualquer momento, inclusive após a publicação e após denúncias de jogadores. A decisão da moderação é final.</p>
+<h4>5. Sem estorno</h4><p>Se o item for reprovado ou removido por violar estas regras, <b>o custo de publicação pago em 💎 não será estornado</b>, em nenhuma hipótese. Ganhos de vendas de itens que violam as regras podem ser retidos ou cancelados, e compradores podem ser reembolsados às custas do autor.</p>
+<h4>6. Penalidades</h4><p>Violações podem causar: remoção do item, suspensão do Studio e da Oficina, <b>banimento da plataforma de modelagem</b> e, em casos graves ou reincidência, suspensão ou banimento da conta no Open Sea, sem devolução de diamantes, moedas ou itens.</p>
+<h4>7. Autoria e taxa</h4><p>Você continua sendo o autor, mas concede ao Open Sea o direito de exibir e vender o item na Oficina. O jogo fica com 5% de cada venda.</p>
+<h4>8. Mudanças</h4><p>Estes termos podem mudar. Continuar usando o Studio significa concordar com a versão mais recente.</p></div>`
+ +(ler?'<div class="row"><button class="btn p" id="tk">Fechar</button></div>':'<label style="flex-direction:row;align-items:center;gap:10px;color:var(--tx)"><input type="checkbox" id="tc" style="width:22px;height:22px"> Li e aceito os Termos de Serviço</label><div class="row"><button class="btn p" id="ta" disabled>Aceitar e continuar</button><button class="btn" id="tn">Cancelar</button></div>');
+ if(ler)$('#tk').onclick=()=>pb.classList.remove('on');
+ else{$('#tc').onchange=()=>$('#ta').disabled=!$('#tc').checked;$('#tn').onclick=()=>pb.classList.remove('on');$('#ta').onclick=()=>{try{localStorage.setItem('ocs_tos',TOS_V)}catch(e){}tela()}}}
+window.abrirTermos=()=>{pb.classList.add('on');termos(true)};
+function calc(p){p=Math.max(0,Math.floor(+p||0));const t=Math.ceil(p*TAXA);return{t,l:p-t}}
+function tela(){const P=window.__ocs&&window.__ocs.P();if(!P){pb.classList.remove('on');if(window.abrirConta)window.abrirConta();return}
+ if(S.mode=='acess'&&window.__libAcess&&!window.__libAcess()){pb.classList.remove('on');window.abrirLoja&&window.abrirLoja();return}
+ let th='';try{th=window.__ocs.thumb()}catch(e){}
+ const sl=slotAtual(),cst=CUSTO[sl]||0,nm0=($('#nm').value||'').replace(/^minha_roupa$/,'');
+ box.innerHTML=`<h2>Publicar no catálogo</h2><div class="top">${th?`<img src="${th}" alt="">`:''}<p>${nomeCat[sl]||sl} · pronto para publicar direto no catálogo do Open Sea. Defina os detalhes da venda:</p></div>
+ <label>Nome da roupa<input id="pn" maxlength="24" value="${E(nm0)}" placeholder="Ex.: Camisa Pirata"></label>
+ ${S.mode=='acess'?`<label>O que é esse acessório? (obrigatório: é assim que o Open Sea sabe onde colocar e em qual categoria do catálogo ele aparece)<select id="pt"><option value="">Escolha…</option>${(TIPOS[S.cat]||[]).map(t=>`<option value="${t[0]}">${t[1]}</option>`).join('')}</select></label>`:''}
+ <label>Descrição<textarea id="pd" maxlength="140" placeholder="Conte como é a sua criação (opcional)"></textarea></label>
+ <label>Autor<input value="${E(P.nome)}" readonly></label>
+ <div class="two"><label>Preço em 💎<input id="pg" type="number" inputmode="numeric" min="0" max="${PMAX}" value="10"></label><label>Preço em 🪙 (opcional)<input id="pc" type="number" inputmode="numeric" min="0" max="${PMAX*GR}" value="0"></label></div>
+ <div class="calc" id="pcalc"></div>
+ <p style="font-size:11px">Ao enviar você aceita os Termos de Serviço. Conteúdo +18, nomes impróprios ou que violem as regras são removidos <b>sem estorno</b> e podem causar banimento.</p><div class="er" id="pe" role="alert"></div>
+ <div class="row"><button class="btn p" id="ps">Publicar no catálogo</button><button class="btn" id="px">Cancelar</button></div>`;
+ const up=()=>{const g=calc($('#pg').value),c=calc($('#pc').value),pg=+$('#pg').value||0,pc=+$('#pc').value||0;
+  $('#pcalc').innerHTML=`<div><span>Taxa do jogo</span><b>${TAXA*100}% de cada venda</b></div>`
+   +(pg>0?`<div><span>Venda por 💎 ${nf(pg)}</span><span>taxa −${nf(g.t)} 💎</span></div><div class="rc"><span>Você recebe</span><span>💎 ${nf(g.l)}</span></div>`:'')
+   +(pc>0?`<div><span>Venda por 🪙 ${nf(pc)}</span><span>taxa −${nf(c.t)} 🪙</span></div><div class="rc"><span>Você recebe</span><span>🪙 ${nf(c.l)}</span></div>`:'')
+   +(pg>0||pc>0?'':'<div style="color:#ff8b8b">Defina um preço em 💎 ou 🪙.</div>')
+   +`<div style="border-top:1px solid var(--ln);padding-top:6px;color:var(--mu)"><span>Custo para publicar (cobrado dos seus 💎 aqui no Studio)</span><b>${cst} 💎</b></div>`};
+ $('#pg').oninput=$('#pc').oninput=up;up();
+ $('#px').onclick=()=>pb.classList.remove('on');
+ $('#ps').onclick=()=>enviar(P)}
+async function enviar(P){const er=$('#pe'),b=$('#ps');er.className='er';er.textContent='';let pago=0,url,cst=0;
+ try{const nome=$('#pn').value.trim().replace(/\s+/g,' ').slice(0,24),desc=$('#pd').value.trim().replace(/[<>]/g,' ').slice(0,140),pg=Math.min(PMAX,Math.max(0,Math.floor(+$('#pg').value||0))),pc=Math.min(PMAX*GR,Math.max(0,Math.floor(+$('#pc').value||0)));
+  if(nome.length<2)throw Error('Dê um nome para a roupa.');if(!pg&&!pc)throw Error('Defina um preço.');if($('#pt')&&!$('#pt').value)throw Error('Escolha o que é esse acessório.');
+  $('#nm').value=nome;const d=window.__ocs.payload();if($('#pt')){d.tipo=$('#pt').value;d.tipoNome=$('#pt').selectedOptions[0].textContent}const json=JSON.stringify(d);
+  if(json.length>MAXB)throw Error('Muito grande ('+(json.length/1024|0)+' KB). Máximo '+(MAXB/1024|0)+' KB: simplifique a textura.');
+  cst=CUSTO[d.slot]||0;b.disabled=true;er.className='er ok';er.textContent='Publicando…';
+  {const bn=await fetch(`${FBU}/banidos/${encodeURIComponent(P.uid)}?key=${FKEY}`).catch(()=>null);if(bn&&bn.ok)throw Error('Sua conta está suspensa do Studio (Termos de Serviço).')}
+  url=`${FBU}/Players%201.7/${encodeURIComponent(P.uid)}`;
+  if(cst>0){const r=await fetch(`${url}?key=${FKEY}`,{cache:'no-store'});if(!r.ok)throw Error('Não consegui ler seus diamantes ('+r.status+')');
+   const doc=await r.json(),pd=JSON.parse(doc.fields.dados.stringValue||'{}'),g=Math.max(0,Math.floor(+pd[GK(pd)]||0));
+   if(g<cst){er.className='er';er.innerHTML=`⚠ Você não tem diamantes suficientes: precisa de 💎 ${nf(cst)} e tem 💎 ${nf(g)}.<br>Os diamantes são comprados no jogo: <a data-os href="${osUrl()}" target="_blank" rel="noopener" style="color:#6be6a4">abrir o site oficial</a>`;b.disabled=false;return}
+   pd[GK(pd)]=g-cst;const w=await fetch(`${url}?key=${FKEY}&updateMask.fieldPaths=dados&currentDocument.updateTime=${encodeURIComponent(doc.updateTime)}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{dados:sv(JSON.stringify(pd))}})});
+   if(!w.ok)throw Error('Sua conta mudou agora há pouco. Tente de novo.');pago=1}
+  const id='c_'+Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),th=window.__ocs.thumb(),H={'Content-Type':'application/json'},rar=(()=>{const g=pg||pc/GR;return g<50?0:g<150?1:g<400?2:3})();
+  const w1=await fetch(`${FBU}/oficina_dados/${id}?key=${FKEY}&currentDocument.exists=false`,{method:'PATCH',headers:H,body:JSON.stringify({fields:{d:sv(json),th:sv(th),autor:sv(P.uid)}})});
+  const w2=w1.ok&&await fetch(`${FBU}/oficina_itens/${id}?key=${FKEY}&currentDocument.exists=false`,{method:'PATCH',headers:H,body:JSON.stringify({fields:{autor:sv(P.uid),autorNome:sv(P.nome),slot:sv(d.slot),nome:sv(d.n),tipo:sv(d.k),subtipo:sv(d.tipo||''),subtipoNome:sv(d.tipoNome||''),modo:sv('venda'),rar:iv(rar),lb:{booleanValue:false},pg:iv(pg),pc:iv(pc),vendas:iv(0),denuncias:iv(0),status:sv('ativo'),th:sv(th),ts:iv(Date.now()),pub:iv(cst),desc:sv(desc)}})});
+  if(!w1.ok||!w2.ok)throw Error('Falha ao publicar no catálogo');
+  const g=calc(pg),c=calc(pc);
+  box.innerHTML=`<h2>✔ Publicado no catálogo!</h2><p><b>${E(nome)}</b>${d.tipoNome?' ('+E(d.tipoNome)+')':''} já está à venda no Open Sea.</p>${cst?`<p>Custo: 💎 ${nf(cst)}</p>`:''}<div class="calc">${pg?`<div><span>Preço</span><b>💎 ${nf(pg)}</b></div><div class="rc"><span>Você recebe por venda</span><span>💎 ${nf(g.l)}</span></div>`:''}${pc?`<div><span>Preço</span><b>🪙 ${nf(pc)}</b></div><div class="rc"><span>Você recebe por venda</span><span>🪙 ${nf(c.l)}</span></div>`:''}</div>
+   <div class="row"><a class="btn lk" data-os href="${osUrl()}">⚓ Abrir Open Sea</a><button class="btn" id="px">Fechar</button></div>`;
+  $('#px').onclick=()=>pb.classList.remove('on')}
+ catch(e){if(pago){try{const r2=await fetch(`${url}?key=${FKEY}`,{cache:'no-store'}),dc=await r2.json(),p2=JSON.parse(dc.fields.dados.stringValue||'{}');p2[GK(p2)]=(+p2[GK(p2)]||0)+cst;await fetch(`${url}?key=${FKEY}&updateMask.fieldPaths=dados`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{dados:sv(JSON.stringify(p2))}})})}catch(x){}}
+  er.className='er';er.textContent=(e.message||'Erro')+(pago?' Diamantes devolvidos.':'');if(b)b.disabled=false}}
+pb.addEventListener('keydown',e=>e.stopPropagation());pb.addEventListener('click',e=>{if(e.target===pb)pb.classList.remove('on')});
+document.getElementById('ocsSend').onclick=()=>window.openEx();
+window.openEx=()=>{pb.classList.add('on');tosOk()?tela():termos(false)};
 })();
 </script>
 </body>
