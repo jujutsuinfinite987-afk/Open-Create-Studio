@@ -655,6 +655,7 @@ new ResizeObserver(apply).observe(mn);addEventListener('orientationchange',()=>s
 })();
 </script>
 <div id="lg"><div id="lgb"></div></div>
+<div id="lj"><div id="ljb2"></div></div>
 <script>
 const SCRYPT=(()=>{let Y=function(u){const p=B;p.set(u);for(let E=0;E<8;E+=2)p[4]^=F(p[0]+p[12],7),p[8]^=F(p[4]+p[0],9),p[12]^=F(p[8]+p[4],13),p[0]^=F(p[12]+p[8],18),p[9]^=F(p[5]+p[1],7),p[13]^=F(p[9]+p[5],9),p[1]^=F(p[13]+p[9],13),p[5]^=F(p[1]+p[13],18),p[14]^=F(p[10]+p[6],7),p[2]^=F(p[14]+p[10],9),p[6]^=F(p[2]+p[14],13),p[10]^=F(p[6]+p[2],18),p[3]^=F(p[15]+p[11],7),p[7]^=F(p[3]+p[15],9),p[11]^=F(p[7]+p[3],13),p[15]^=F(p[11]+p[7],18),p[1]^=F(p[0]+p[3],7),p[2]^=F(p[1]+p[0],9),p[3]^=F(p[2]+p[1],13),p[0]^=F(p[3]+p[2],18),p[6]^=F(p[5]+p[4],7),p[7]^=F(p[6]+p[5],9),p[4]^=F(p[7]+p[6],13),p[5]^=F(p[4]+p[7],18),p[11]^=F(p[10]+p[9],7),p[8]^=F(p[11]+p[10],9),p[9]^=F(p[8]+p[11],13),p[10]^=F(p[9]+p[8],18),p[12]^=F(p[15]+p[14],7),p[13]^=F(p[12]+p[15],9),p[14]^=F(p[13]+p[12],13),p[15]^=F(p[14]+p[13],18);for(let E=0;E<16;E++)u[E]=u[E]+p[E]},dt=function(u,p,E){const q=new Uint32Array(16);q.set(u.subarray((2*E-1)*16,(2*E-1)*16+16));for(let j=0;j<2*E;j++){for(let J=0;J<16;J++)q[J]^=u[j*16+J];Y(q),p.set(q,j*16)}for(let j=0;j<E;j++)u.set(p.subarray(2*j*16,2*j*16+16),j*16),u.set(p.subarray((2*j+1)*16,(2*j+1)*16+16),(j+E)*16)};
 const A=async(u,p,E)=>{const q=await crypto.subtle.importKey("raw",u,"PBKDF2",!1,["deriveBits"]);return new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:p,iterations:1},q,E*8))},B=new Uint32Array(16),F=(u,p)=>u<<p|u>>>32-p,Z=u=>[...u].map(p=>p.toString(16).padStart(2,"0")).join("");async function X(u,p){const E=new TextEncoder,q=16384,j=8,J=32*j,ot=await A(E.encode(u),E.encode(p),128*j),at=new Uint32Array(ot.buffer,ot.byteOffset,J),tt=new Uint32Array(J*q),pt=new Uint32Array(J);for(let Rt=0;Rt<q;Rt++)tt.set(at,Rt*J),dt(at,pt,j);for(let Rt=0;Rt<q;Rt++){const qt=(at[(2*j-1)*16]&q-1)*J;for(let jt=0;jt<J;jt++)at[jt]^=tt[qt+jt];dt(at,pt,j)}return Z(await A(E.encode(u),new Uint8Array(at.buffer,at.byteOffset,128*j),32))}
@@ -755,7 +756,6 @@ $('#ocsb').onclick=abrir;$('#gmb').onclick=abrir;
 #pb .lk{background:linear-gradient(#1fa062,#0e6a40)}#pb .er{color:#ff8b8b;min-height:1.1em;font-size:12px}#pb .ok{color:#6be6a4}
 </style>
 <div id="pb"><div id="pbb"></div></div>
-<div id="lj"><div id="ljb2"></div></div>
 <script>
 (()=>{
 const FBU='https://firestore.googleapis.com/v1/projects/star-super-v2/databases/(default)/documents',FKEY='AIzaSyDxnSJSTHuEnmzMZj-z-1YiTEo8cLLGbKk',TAXA=.05,MAXB=900000,PMAX=100000,GR=2500;
