@@ -250,7 +250,7 @@ const grp=new T.Group;grp.position.y=FY;sc.add(grp);
 const at=$('#at'),gd=$('#gd'),cx=at.getContext('2d',{willReadFrequently:true}),gx=gd.getContext('2d');
 const FACE=(()=>{const t=document.createElement('canvas');t.width=512;t.height=128;const e=t.getContext('2d');e.fillStyle='#000';for(const o of[-22,22])e.beginPath(),e.ellipse(256+o,52,5,11,0,0,7),e.fill();e.lineWidth=6;e.lineCap='round';e.beginPath();e.moveTo(226,76);e.quadraticCurveTo(256,108,286,76);e.stroke();return t})();
 const vw=document.createElement('canvas');vw.width=vw.height=RN;const vx=vw.getContext('2d'),vt=new T.CanvasTexture(vw);vt.magFilter=vt.minFilter=T.LinearFilter;vt.generateMipmaps=false;
-const tex={set needsUpdate(v){if(v){compose();vt.needsUpdate=true}}};
+let pend=0;const tex={set needsUpdate(v){if(v&&!pend)pend=setTimeout(()=>{pend=0;compose();vt.needsUpdate=true},80)}};
 const IMGS={};
 function imgDe(src){let i=IMGS[src];if(!i){i=IMGS[src]=new Image;i.onload=()=>tex.needsUpdate=true;i.src=src}return i}
 const altura=o=>{if(o.h)return o.h;const i=imgDe(o.src);return i.width?o.w*i.height/i.width:o.w};
@@ -261,7 +261,9 @@ function compose(){vx.clearRect(0,0,RN,RN);paintBase(vx);vx.drawImage(at,0,0);dr
 function paintBase(c){const k=RN/N0,f=(r,col)=>{c.fillStyle=col;c.fillRect(r[0]*k,r[1]*k,(r[2]-r[0])*k,(r[3]-r[1])*k)};f(RC.h,'#F5CD30');f(RC.t,'#0D69AC');for(const r of['ar','as','al','als'])f(RC[r],'#F5CD30');f(RC.lr,'#A4BD47');f(RC.ll,'#A4BD47')}
 function semAmarelo(){const k=RN/N0,r=RC.h,x=Math.ceil(r[0]*k),y=Math.ceil(r[1]*k),d=cx.getImageData(x,y,(r[2]-r[0])*k|0,(r[3]-r[1])*k|0),p=d.data;for(let i=0;i<p.length;i+=4)if(Math.abs(p[i]-245)<4&&Math.abs(p[i+1]-205)<4&&Math.abs(p[i+2]-48)<4)p[i+3]=0;cx.putImageData(d,x,y)}
 function baseSkin(){cx.clearRect(0,0,RN,RN);const k=RN/N0,h=RC.h;cx.drawImage(FACE,h[0]*k,h[1]*k,(h[2]-h[0])*k,(h[3]-h[1])*k);tex.needsUpdate=true}
-function guides(){gx.clearRect(0,0,RN,RN);if(!S.guides)return;const k=RN/N0,keys=MODES[S.mode]?MODES[S.mode].reg:Object.keys(RC);gx.lineWidth=2;gx.font='bold '+Math.round(RN/46)+'px sans-serif';gx.textAlign='center';
+const inteiro=r=>{const k=RN/N0;return[Math.floor(r[0]*k),Math.floor(r[1]*k),Math.ceil(r[2]*k),Math.ceil(r[3]*k)]};
+function recorte(){const k=512/N0,d=mreg().map(r=>`M${r[0]*k} ${r[1]*k}H${r[2]*k}V${r[3]*k}H${r[0]*k}Z`).join('');at.style.clipPath=gd.style.clipPath=`path('${d}')`}
+function guides(){recorte();gx.clearRect(0,0,RN,RN);if(!S.guides)return;const k=RN/N0,keys=MODES[S.mode]?MODES[S.mode].reg:Object.keys(RC);gx.lineWidth=2;gx.font='bold '+Math.round(RN/46)+'px sans-serif';gx.textAlign='center';
  for(const n of keys){const r=RC[n],x0=r[0]*k,y0=r[1]*k,w=(r[2]-r[0])*k,h=(r[3]-r[1])*k;gx.setLineDash([4,3]);gx.strokeStyle='#ffffffaa';gx.strokeRect(x0,y0,w,h);
   if(n=='h'||n=='as'||n=='als')continue;gx.strokeStyle='#ffd23fcc';for(const f of[.4,.8]){gx.beginPath();gx.moveTo(x0+w*f,y0);gx.lineTo(x0+w*f,y0+h);gx.stroke()}
   if(w*.4>60)for(const[f,t]of[[.2,'Frente'],[.6,'Costas'],[.9,'Lado']]){gx.lineWidth=4;gx.strokeStyle='#000a';gx.strokeText(t,x0+w*f,y0+h/2);gx.lineWidth=2;gx.fillStyle='#fff';gx.fillText(t,x0+w*f,y0+h/2)}}}
@@ -316,7 +318,7 @@ function commit(msg){S.undo.push(snap());if(S.undo.length>80)S.undo.shift();S.re
 function undo(){if(S.undo.length<2)return;S.redo.push(S.undo.pop());restore(S.undo[S.undo.length-1]);persist();say('Desfeito')}
 function redo(){const s=S.redo.pop();if(!s)return;S.undo.push(s);restore(s);persist();say('Refeito')}
 let pT;function migra(a){for(const o of a||[])if(!o.rn){o.x*=2;o.y*=2;o.w*=2;o.rn=RN}return a}
-function persist(){clearTimeout(pT);pT=setTimeout(()=>{try{localStorage.setItem('skinstudio2',JSON.stringify({pieces:S.pieces.map(strip),skin:S.skin?at.toDataURL():null,stk:PX.stk}))}catch(e){say('Fotos grandes demais: não salvou sozinho')}},300)}
+function persist(){clearTimeout(pT);pT=setTimeout(()=>{try{localStorage.setItem('skinstudio2',JSON.stringify({pieces:S.pieces.map(strip),skin:S.skin?at.toDataURL():null,stk:PX.stk}))}catch(e){say('Fotos grandes demais: não salvou sozinho')}},2000)}
 function loadData(d){clearAll();for(const o of d.pieces||[]){S.pieces.push(o);make(o);nid=Math.max(nid,o.id+1)}PX.stk=migra((d.stk||[]).map(o=>({...o})));PX.sel=-1;baseSkin();S.skin=false;
  if(d.skin){const i=new Image;i.onload=()=>{cx.clearRect(0,0,RN,RN);cx.drawImage(i,0,0,RN,RN);semAmarelo();S.skin=true;tex.needsUpdate=true};i.src=d.skin}
  S.sel=null;S.undo=[snap()];S.redo=[];ui()}
@@ -408,12 +410,13 @@ vp.addEventListener('pointerup',up);vp.addEventListener('pointercancel',up);
 vp.addEventListener('wheel',e=>{e.preventDefault();rad=Math.min(40,Math.max(3,rad*(1+e.deltaY*.001*CFG.zoom)));camUpd()},{passive:false});
 
 /* ===== pintura da pele ===== */
-function skSnap(){S.hist.push(cx.getImageData(0,0,RN,RN));if(S.hist.length>10)S.hist.shift();S.skin=true}
+function skSnap(){S.hist.push(cx.getImageData(0,0,RN,RN));if(S.hist.length>5)S.hist.shift();S.skin=true}
 let inSym=0;
-function symX(x,y){const k=RN/N0,keys=MODES[S.mode]?MODES[S.mode].reg:Object.keys(RC);for(const n of keys){const r=RC[n],x0=r[0]*k,x1=r[2]*k;if(x<x0||x>x1||y<r[1]*k||y>r[3]*k)continue;let a=x0,b=x1;if(n!='h'&&n!='as'&&n!='als'){const w=x1-x0,c=[[0,.4],[.4,.8],[.8,1]].find(q=>x>=x0+w*q[0]&&x<=x0+w*q[1])||[0,1];a=x0+w*c[0];b=x0+w*c[1]}return a+b-x}return null}
-function stamp(x,y,er){if(!inSkin(x,y))return;cx.save();cx.beginPath();for(const r of mreg()){const k=RN/N0;cx.rect(r[0]*k,r[1]*k,(r[2]-r[0])*k,(r[3]-r[1])*k)}cx.clip();if(er)cx.globalCompositeOperation='destination-out';cx.fillStyle=er?'#000':S.pcol;cx.beginPath();cx.arc(x,y,Math.max(1,S.brush*RN/2048),0,7);cx.fill();cx.restore()
- if(S.sym&&!inSym){inSym=1;const m=symX(x,y);if(m!=null&&Math.abs(m-x)>.5)stamp(m,y,er);inSym=0}}
-function line(a,b,c,d,er){const n=Math.max(Math.abs(c-a),Math.abs(d-b))|0||1;for(let i=0;i<=n;i++)stamp(a+(c-a)*i/n,b+(d-b)*i/n,er)}
+function symX(x,y){const k=RN/N0,keys=MODES[S.mode]?MODES[S.mode].reg:Object.keys(RC);const rad=Math.max(1,S.brush*RN/2048),perto=(n,m)=>{const r=RC[n];return x>=r[0]*k-m&&x<=r[2]*k+m&&y>=r[1]*k-m&&y<=r[3]*k+m};for(const n of[keys.find(n=>perto(n,0))||keys.find(n=>perto(n,rad))].filter(Boolean)){const r=RC[n],x0=r[0]*k,x1=r[2]*k;let a=x0,b=x1;if(n!='h'&&n!='as'&&n!='als'){const w=x1-x0,c=[[0,.4],[.4,.8],[.8,1]].find(q=>x>=x0+w*q[0]&&x<=x0+w*q[1])||(x<x0?[0,.4]:[.8,1]);a=x0+w*c[0];b=x0+w*c[1]}return a+b-x}return null}
+function pintaPts(pts,er){const r=Math.max(1,S.brush*RN/2048);cx.save();cx.beginPath();for(const q of mreg()){const[a,b,c,d]=inteiro(q);cx.rect(a,b,c-a,d-b)}cx.clip();if(er)cx.globalCompositeOperation='destination-out';cx.fillStyle=er?'#000':S.pcol;cx.beginPath();
+ const bola=(x,y)=>{cx.moveTo(x+r,y);cx.arc(x,y,r,0,7)};for(const[x,y]of pts){bola(x,y);if(S.sym){const m=symX(x,y);if(m!=null&&Math.abs(m-x)>.5)bola(m,y)}}cx.fill();cx.restore()}
+function stamp(x,y,er){pintaPts([[x,y]],er)}
+function line(a,b,c,d,er){const r=Math.max(1,S.brush*RN/2048),n=Math.ceil(Math.hypot(c-a,d-b)/Math.max(1,r/4))||1,p=[];for(let i=0;i<=n;i++)p.push([a+(c-a)*i/n,b+(d-b)*i/n]);pintaPts(p,er)}
 function fill(x,y){x|=0;y|=0;const q=mreg().map(r=>r.map(v=>v*RN/N0)).find(r=>x>=r[0]&&x<=r[2]&&y>=r[1]&&y<=r[3]);if(!q)return;const X0=q[0]|0,Y0=q[1]|0,X1=Math.ceil(q[2]),Y1=Math.ceil(q[3]);
  const id=cx.getImageData(0,0,RN,RN),d=new Uint32Array(id.data.buffer),t=d[y*RN+x],h=S.pcol,c=(255<<24|parseInt(h.slice(5,7),16)<<16|parseInt(h.slice(3,5),16)<<8|parseInt(h.slice(1,3),16))>>>0;if(t==c)return;
  const st=[y*RN+x];while(st.length){const p=st.pop(),px=p%RN,py=Math.floor(p/RN);if(p<0||px<X0||px>=X1||py<Y0||py>=Y1||d[p]!=t)continue;d[p]=c;st.push(p-1,p+1,p-RN,p+RN)}cx.putImageData(id,0,0)}
@@ -624,7 +627,7 @@ $('#svb').onclick=()=>{if(S.started)salvarR()};
 baseSkin();guides();
 try{const d=JSON.parse(localStorage.getItem('skinstudio2')||'null');if(d)loadData(d)}catch(e){}
 applyCfg();S.undo=[snap()];setTab('home');camUpd();fit();ui();menu();
-(function loop(){requestAnimationFrame(loop);gzUpdate();R.render(sc,cam)})();
+(function loop(){requestAnimationFrame(loop);if(!vp.clientHeight)return;gzUpdate();R.render(sc,cam)})();
 
 /* ===== PONTE COM O OPEN SEA · enviar rascunho para a Oficina (dados puros, sem código) ===== */
 (()=>{
@@ -915,7 +918,8 @@ function pontos(a,p){let dx=p.x-a.x,dy=p.y-a.y;const f=PX.forma,h=Math.hypot(dx,
  if(f=='qua'){const m=Math.max(Math.abs(dx),Math.abs(dy));dx=m*(Math.sign(dx)||1);dy=m*(Math.sign(dy)||1)}
  return{l:[[a.x,a.y],[a.x+dx,a.y],[a.x+dx,a.y+dy],[a.x,a.y+dy],[a.x,a.y]],t:`${Math.round(Math.abs(dx))} × ${Math.round(Math.abs(dy))} px`}}
 function pintar(a,p){const o=pontos(a,p),er=S.tool!='pen',l=o.l;skSnap();
- if(PX.cheio&&PX.forma!='lin'){const tam=S.brush;S.brush=1;
+ if(PX.cheio&&PX.forma!='lin'&&!S.sym){cx.save();cx.beginPath();for(const q of mreg()){const[x0,y0,x1,y1]=inteiro(q);cx.rect(x0,y0,x1-x0,y1-y0)}cx.clip();if(er)cx.globalCompositeOperation='destination-out';cx.fillStyle=er?'#000':S.pcol;cx.beginPath();l.forEach((q,i)=>i?cx.lineTo(...q):cx.moveTo(...q));cx.fill();cx.restore()}
+ else if(PX.cheio&&PX.forma!='lin'){const tam=S.brush;S.brush=1;
   if(o.r){for(let v=-Math.floor(o.r);v<=o.r;v++){const m=Math.sqrt(o.r*o.r-v*v);line(a.x-m,a.y+v,a.x+m,a.y+v,er)}}
   else{const c=l[2],y0=Math.min(a.y,c[1]),y1=Math.max(a.y,c[1]);for(let v=y0;v<=y1;v++)line(a.x,v,c[0],v,er)}S.brush=tam}
  for(let i=1;i<l.length;i++)line(...l[i-1],...l[i],er);tex.needsUpdate=true;persist()}
@@ -940,8 +944,9 @@ pz.addEventListener('pointerdown',e=>{pts.set(e.pointerId,loc(e));
  const p=c2(e),fora=e.target!==at||!inSkin(p.x,p.y);
  if(PX.tex&&!PX.mao&&e.button!=1){e.stopPropagation();pz.setPointerCapture(e.pointerId);const i=pegar(p);
   if(i){skSnap();PX.sel=i.n;drag={...i,p,o:{...PX.stk[i.n]}}}else{PX.sel=-1;pan=loc(e)}verStk();rib()}
- else if(PX.mao||fora||e.button==1){e.stopPropagation();pan=loc(e);pz.setPointerCapture(e.pointerId)}
- else if(PX.forma&&(S.tool=='pen'||S.tool=='erase')){e.stopPropagation();ini=p;pz.setPointerCapture(e.pointerId)}},true);
+ else if(PX.mao||e.button==1||(fora&&!BRS.includes(S.tool))){e.stopPropagation();pan=loc(e);pz.setPointerCapture(e.pointerId)}
+ else if(PX.forma&&(S.tool=='pen'||S.tool=='erase')){e.stopPropagation();ini=p;pz.setPointerCapture(e.pointerId)}
+ else if(BRS.includes(S.tool)){e.stopPropagation();pz.setPointerCapture(e.pointerId);p2=p;skSnap();act(p.x,p.y)}},true);
 pz.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,loc(e));
  if(pin&&pts.size>1){e.stopPropagation();const n=par();x+=n.x-pin.x;y+=n.y-pin.y;zoom(n.d/pin.d,n.x,n.y);pin=n}
  else if(drag){e.stopPropagation();const q=c2(e),o=PX.stk[PX.sel],b=drag.o;
@@ -949,8 +954,9 @@ pz.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.
   else if(drag.lado){const a=-b.r*D2R,dx=q.x-b.x,dy=q.y-b.y;if(!b.h)b.h=altura(b);o.h=b.h;if(drag.lado=='w')o.w=Math.max(8,2*Math.abs(dx*Math.cos(a)-dy*Math.sin(a)));else o.h=Math.max(8,2*Math.abs(dx*Math.sin(a)+dy*Math.cos(a)))}
   else{o.x=b.x+q.x-drag.p.x;o.y=b.y+q.y-drag.p.y}tex.needsUpdate=true}
  else if(pan){const n=loc(e);x+=n.x-pan.x;y+=n.y-pan.y;pan=n;ap()}
+ else if(p2){e.stopPropagation();const q=c2(e);line(p2.x,p2.y,q.x,q.y,S.tool!='pen');p2=q;tex.needsUpdate=true}
  else if(ini){e.stopPropagation();const o=pontos(ini,c2(e));limpa();g.strokeStyle=S.tool=='pen'?S.pcol:'#fff';g.fillStyle=g.strokeStyle;g.lineWidth=S.brush*RN/1024;g.lineCap=g.lineJoin='round';g.beginPath();o.l.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));if(PX.cheio&&PX.forma!='lin')g.fill();g.stroke();$('#med').textContent=o.t}},true);
-function fim(e){if(drag){drag=null;persist()}if(ini&&e.type=='pointerup')pintar(ini,c2(e));
+function fim(e){if(drag){drag=null;persist()}if(p2){persist();p2=null}if(ini&&e.type=='pointerup')pintar(ini,c2(e));
  ini=pan=null;limpa();pts.delete(e.pointerId);if(pts.size<2)pin=null;
  if(S.tool=='pen'&&PX.cores[0]!=S.pcol)PX.cores=[S.pcol,...PX.cores.filter(c=>c!=S.pcol)].slice(0,5);
  rib();$('#bu').disabled=$('#br').disabled=false}
