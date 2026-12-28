@@ -258,7 +258,7 @@ const altura=o=>{if(o.h)return o.h;const i=imgDe(o.src);return i.width?o.w*i.hei
 function drawStk(c){const k=RN/N0;for(const o of PX.stk){const i=imgDe(o.src);if(!i.width||!MODES[o.m])continue;c.save();c.beginPath();for(const n of MODES[o.m].reg){const r=RC[n];c.rect(r[0]*k,r[1]*k,(r[2]-r[0])*k,(r[3]-r[1])*k)}c.clip();c.translate(o.x,o.y);c.rotate(o.r*D2R);c.scale(o.f?-1:1,1);c.drawImage(i,-o.w/2,-altura(o)/2,o.w,altura(o));c.restore()}}
 function arte(){const c=document.createElement('canvas');c.width=c.height=RN;const g=c.getContext('2d');g.drawImage(at,0,0);drawStk(g);return c}
 function verStk(){const v=document.getElementById('stkc');if(!v)return;const c=v.getContext('2d');c.clearRect(0,0,RN,RN);drawStk(c);const o=PX.stk[PX.sel];if(!PX.tex||!o||o.m!=S.mode)return;const w=o.w/2,h=altura(o)/2;c.save();c.translate(o.x,o.y);c.rotate(o.r*D2R);c.strokeStyle=c.fillStyle='#0d99ff';const q=RN/1024;c.lineWidth=4*q;c.strokeRect(-w,-h,w*2,h*2);for(const[a,b]of[[w,h],[w,0],[0,h]])c.fillRect(a-14*q,b-14*q,28*q,28*q);c.restore()}
-function compose(){vx.clearRect(0,0,RN,RN);paintBase(vx);vx.drawImage(at,0,0);drawStk(vx);verStk()}
+function compose(){vx.clearRect(0,0,RN,RN);paintBase(vx);vx.drawImage(at,0,0);drawStk(vx);if(S.mode=='camiseta'){const k=RN/N0;vx.fillStyle='#F5CD30';for(const n of['ar','as','al','als']){const a=RC[n];vx.fillRect(a[0]*k,a[1]*k,(a[2]-a[0])*k,(a[3]-a[1])*k)}}verStk()}
 function paintBase(c){const k=RN/N0,f=(r,col)=>{c.fillStyle=col;c.fillRect(r[0]*k,r[1]*k,(r[2]-r[0])*k,(r[3]-r[1])*k)};f(RC.h,'#F5CD30');f(RC.t,'#0D69AC');for(const r of['ar','as','al','als'])f(RC[r],'#F5CD30');f(RC.lr,'#A4BD47');f(RC.ll,'#A4BD47')}
 function semAmarelo(){const k=RN/N0,r=RC.h,x=Math.ceil(r[0]*k),y=Math.ceil(r[1]*k),d=cx.getImageData(x,y,(r[2]-r[0])*k|0,(r[3]-r[1])*k|0),p=d.data;for(let i=0;i<p.length;i+=4)if(Math.abs(p[i]-245)<4&&Math.abs(p[i+1]-205)<4&&Math.abs(p[i+2]-48)<4)p[i+3]=0;cx.putImageData(d,x,y)}
 function baseSkin(){cx.clearRect(0,0,RN,RN);const k=RN/N0,h=RC.h;cx.drawImage(FACE,h[0]*k,h[1]*k,(h[2]-h[0])*k,(h[3]-h[1])*k);tex.needsUpdate=true}
@@ -272,7 +272,7 @@ function guides(){recorte();gx.clearRect(0,0,RN,RN);if(!S.guides)return;const k=
 /* ===== estado ===== */
 const S={tab:'home',tool:'select',sel:null,ms:new Set,multi:false,rig:-1,pieces:[],undo:[],redo:[],space:'world',snM:.1,snR:15,color:'#0D69AC',pcol:'#ff3b30',brush:10,mode:"acess",cat:"acess",started:false,guides:true,skin:false,hist:[],cl:new Set};
 let nid=1;
-const MODES={blusa:{n:'Camisa',slot:'blusa',parts:[0,2,3],reg:['t','ar','as','al','als']},calca:{n:'Calça',slot:'calca',parts:[4,5],reg:['lr','ll']},cara:{n:'Rosto',slot:'cara',parts:[1],reg:['h']}};
+const MODES={camiseta:{n:'Camiseta',slot:'blusa',parts:[0],reg:['t']},blusa:{n:'Camisa',slot:'blusa',parts:[0,2,3],reg:['t','ar','as','al','als']},calca:{n:'Calça',slot:'calca',parts:[4,5],reg:['lr','ll']},cara:{n:'Rosto',slot:'cara',parts:[1],reg:['h']}};
 const CATS={chapeu:{n:'Chapéu',parts:[1],max:Infinity},oculos:{n:'Óculos',parts:[1],max:Infinity},acess:{n:'Corpo',parts:[0,2,3,4,5],max:Infinity}};
 const mreg=()=>(MODES[S.mode]?MODES[S.mode].reg:Object.keys(RC)).map(k=>RC[k]);
 const okPart=i=>S.mode=='acess'||(MODES[S.mode]||{parts:[]}).parts.includes(i);
@@ -697,8 +697,8 @@ function setMode(m,c){S.mode=m;if(c)S.cat=c;S.started=true;const sk=m!='acess';
 const OS_URL='https://jujutsuinfinite987-afk.github.io/Open-Sea/';
 function osUrl(){try{const o=JSON.parse(localStorage.getItem('ocs_ponte_v1')||'null');if(o&&/^https?:\/\//.test(o.ret||''))return o.ret}catch(e){}return OS_URL}
 function refreshOs(){document.querySelectorAll('[data-os]').forEach(a=>a.href=osUrl())}
-const FIM=Date.parse('2027-01-01T00:00:00-03:00'),BASE={blusa:80,calca:80,cara:15,chapeu:100,oculos:100,acess:100};
-const emPromo=()=>Date.now()<FIM,custo=sl=>emPromo()?Math.round(BASE[sl]*.33):BASE[sl];
+const FIM=Date.parse('2027-01-01T00:00:00-03:00'),BASE={camiseta:40,blusa:80,calca:80,cara:15,chapeu:100,oculos:100,acess:100};
+const emPromo=()=>Date.now()<FIM,custo=sl=>emPromo()?Math.round(BASE[sl]*.6):BASE[sl];
 const RK='ss_rascunhos';let rid=null;
 const lerR=()=>{try{return JSON.parse(localStorage.getItem(RK))||[]}catch(e){return[]}};
 const gravarR=l=>{try{localStorage.setItem(RK,JSON.stringify(l));return true}catch(e){alert('Sem espaço neste aparelho. Exclua algum rascunho.');return false}};
@@ -711,9 +711,9 @@ function menu(tela){
  const T_=(a,i,t,d)=>`<button class="tp" data-mm="${a}"><i>${ic(i,44)}</i><b>${t}</b><small>${d}</small></button>`;
  const linhas=l=>l.map(r=>`<div class="rs" data-id="${r.id}"><input value="${escH(r.nome)}" maxlength="24" aria-label="Nome do rascunho"><small>${new Date(r.ts).toLocaleString('pt-BR')}</small><button class="btn p" data-mm="abrir">Abrir</button><button class="btn" data-mm="apagar">Excluir</button></div>`).join('');
  const l=lerR(),rasc=tela=='rasc';
- const promo=emPromo()?`<div class="xm"><b>🎄 Promoção de Natal: 67% OFF para publicar</b>Tempo limitado, só até 31/12. Camisa e calça <s>80</s> 💎 ${custo('blusa')}, rosto <s>15</s> 💎 ${custo('cara')}, acessórios <s>100</s> 💎 ${custo('acess')}</div>`:'';
+ const promo=emPromo()?`<div class="xm"><b>🎆 Promoção de Fim de Ano: 40% OFF para publicar</b>Tempo limitado, só até 31/12. Camiseta <s>40</s> 💎 ${custo('camiseta')}, camisa e calça <s>80</s> 💎 ${custo('blusa')}, rosto <s>15</s> 💎 ${custo('cara')}, acessórios <s>100</s> 💎 ${custo('acess')}</div>`:'';
  const h=rasc?`<h2>Meus rascunhos</h2>${linhas(l)||'<p>Nenhum rascunho ainda. Toque em Salvar enquanto cria para terminar depois.</p>'}`
- :`${promo}${S.started?'<button class="btn p" data-mm="close">▶ Continuar editando</button>':''}<h2>Novo projeto</h2><div class="tg">${T_('blusa','person','Camisa','Roupas')+T_('calca','tube','Calça','Roupas')+T_('cara','sphere','Rosto','Rosto')+T_('a:chapeu','cone','Cabeça','Acessório 3D')+T_('a:oculos','ring','Face','Acessório 3D')+T_('a:acess','cube','Corpo','Acessório 3D')}</div>${l.length?'<h2>Recentes</h2>'+linhas(l.slice(0,3)):''}`;
+ :`${promo}${S.started?'<button class="btn p" data-mm="close">▶ Continuar editando</button>':''}<h2>Novo projeto</h2><div class="tg">${T_('camiseta','person','Camiseta','Só o torso')+T_('blusa','person','Camisa','Torso e braços')+T_('calca','tube','Calça','Roupas')+T_('cara','sphere','Rosto','Rosto')+T_('a:chapeu','cone','Cabeça','Acessório 3D')+T_('a:oculos','ring','Face','Acessório 3D')+T_('a:acess','cube','Corpo','Acessório 3D')}</div>${l.length?'<h2>Recentes</h2>'+linhas(l.slice(0,3)):''}`;
  $('#mn').innerHTML=`<aside><h1>Skin Studio</h1>${nav('ini','Início',!rasc)+nav('rasc','Rascunhos',rasc)+nav('cri','Minhas criações')+nav('cfg','Configurações')+nav('conta','Minha conta')+nav('tos','Termos')}<a data-os href="${osUrl()}">⚓ Open Sea</a><div class="ms" id="mst">${($('#ocsb')&&$('#ocsb').textContent)||'🔗 Desconectado'}</div></aside><div class="mc2">${h}</div>`;
  $('#mn').classList.add('on')}
 $('#mn').onclick=e=>{const b=e.target.closest('[data-mm]');if(!b)return;const a=b.dataset.mm,row=b.closest('.rs');
@@ -746,9 +746,10 @@ async function conectar(){let o=null;try{o=JSON.parse(localStorage.getItem(LK)||
   if(P.ret){const b=$('#ocsBack');b.href=P.ret;b.style.display=''}}
  catch(e){P=null;chip('🔗 Desconectado')}}
 const sub=()=>info(P?`Conectado como ${P.nome}. Publique direto no catálogo, tudo aqui no Studio.`:'Desconectado. Toque em 🔗 no topo e entre com sua conta do Open Sea para poder enviar.',!P);
+const longeDaCabeca=o=>Math.abs(o.p[0])>1.5||Math.abs(o.p[2])>1.5||o.p[1]<-1.5||o.p[1]>2.5||Math.max(...o.s.map(Math.abs))>4;
 function payload(){const m=S.mode,ac=m=='acess',nome=($('#nm').value.trim().slice(0,24))||'Sem nome';
  if(ac){const pcs=S.pieces.filter(o=>inMode(o)&&o.v!==false).slice(0,CATS[S.cat].max).map(o=>({n:String(o.n).slice(0,24),t:o.t,s:o.s.map(fmt),p:o.p.map(fmt),r:o.r.map(v=>+v.toFixed(1)),c:o.c,m:o.m||'',tr:o.tr||0,...(o.g&&{g:o.g}),part:o.part}));
-  if(!pcs.length)throw Error('Adicione ao menos 1 peça.');return{v:1,k:'acc',slot:S.cat,n:nome,pcs}}
+  if(!pcs.length)throw Error('Adicione ao menos 1 peça.');if(S.cat!='acess'&&pcs.some(o=>longeDaCabeca(o)))throw Error('Há peças longe da cabeça. Aproxime-as ou publique como acessório de Corpo.');return{v:1,k:'acc',slot:S.cat,n:nome,pcs}}
  if(m=='cara')return{v:1,k:'face',slot:'cara',n:nome,tex:faceImg().toDataURL('image/png')};
  if(!S.skin&&!PX.stk.some(o=>o.m==m))throw Error('Pinte a textura antes de enviar.');
  return{v:1,k:'tex',sep:1,slot:MODES[m].slot,n:nome,tex:crop(MODES[m].reg.map(k=>RC[k])).toDataURL('image/png')}}
@@ -857,9 +858,9 @@ const preco=sl=>dono&&BASE[sl]==100?0:custo(sl);
 const sv=s=>({stringValue:String(s)}),iv=n=>({integerValue:String(Math.floor(n))});
 const E=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),nf=n=>(+n||0).toLocaleString('pt-BR');
 const pb=document.getElementById('pb'),box=document.getElementById('pbb');
-const slotAtual=()=>S.mode=='acess'?S.cat:MODES[S.mode].slot;
+const slotAtual=()=>S.mode=='acess'?S.cat:S.mode=='camiseta'?'camiseta':MODES[S.mode].slot;
 const TIPOS={chapeu:[['chapeu','Chapéu'],['cabelo','Cabelo'],['chapeu_cabelo','Chapéu + Cabelo']],oculos:[['oculos','Óculos'],['mascara','Máscara']],acess:[['asas','Asas'],['mochila','Mochila'],['capa','Capa'],['cauda','Cauda'],['outro_corpo','Outra peça de corpo']]};
-const nomeCat={blusa:'Camisa',calca:'Calça',cara:'Rosto',chapeu:'Chapéu',oculos:'Óculos',acess:'Corpo'};
+const nomeCat={camiseta:'Camiseta',blusa:'Camisa',calca:'Calça',cara:'Rosto',chapeu:'Chapéu',oculos:'Óculos',acess:'Corpo'};
 
 function termos(ler){box.innerHTML=`<h2>📜 Termos de Serviço</h2><p style="font-size:12px">Studio e Oficina do Open Sea · versão 1</p><div class="tos">
 <h4>1. Aceite</h4><p>Ao enviar ou publicar qualquer criação você declara que leu e concorda com estes termos.</p>
@@ -891,25 +892,26 @@ function tela(){const P=window.__ocs&&window.__ocs.P();if(!P){pb.classList.remov
  ${S.mode=='acess'?`<label>O que é esse acessório? (obrigatório: é assim que o Open Sea sabe onde colocar e em qual categoria do catálogo ele aparece)<select id="pt"><option value="">Escolha…</option>${(TIPOS[S.cat]||[]).map(t=>`<option value="${t[0]}">${t[1]}</option>`).join('')}</select></label>`:''}
  <label>Descrição<textarea id="pd" maxlength="140" placeholder="Conte como é a sua criação (opcional)"></textarea></label>
  <label>Autor<input value="${E(P.nome)}" readonly></label>
- <div class="two"><label>Preço em 💎<input id="pg" type="number" inputmode="numeric" min="0" max="${PMAX}" value="10"></label><label>Preço em 🪙 (opcional)<input id="pc" type="number" inputmode="numeric" min="0" max="${PMAX*GR}" value="0"></label></div>
+ <label>Tags (até 5, separadas por vírgula)<input id="ptg" maxlength="60" placeholder="pirata, preto, anime"></label>
+ <label>Preço em 💎 (de 20 a 80)<input id="pg" type="number" inputmode="numeric" min="20" max="80" step="1" value="20"></label>
+ <div class="calc"><b>📋 Regras da loja (obrigatórias)</b><div>Categoria: ${nomeCat[sl]||sl} e aba 💎 Diamantes</div><div>Venda só por 💎, nunca por 🪙</div><div>Preço: mínimo 20 e máximo 80 (por causa das taxas)</div><div>Sem raridade: todas as roupas são iguais</div><div>Mais 👍 aparece no topo; cada 👍 te dá 1 a 2 💎</div></div>
  <div class="calc" id="pcalc"></div>
  <p style="font-size:11px">Ao enviar você aceita os Termos de Serviço. Conteúdo +18, nomes impróprios ou que violem as regras são removidos <b>sem estorno</b> e podem causar banimento.</p><div class="er" id="pe" role="alert"></div>
  <div class="row"><button class="btn p" id="ps">${cst?`Pagar 💎 ${cst} e publicar`:'Publicar grátis'}</button><button class="btn" id="px">Cancelar</button></div>`;
- const up=()=>{const g=calc($('#pg').value),c=calc($('#pc').value),pg=+$('#pg').value||0,pc=+$('#pc').value||0;
+ const up=()=>{const g=calc($('#pg').value),pg=+$('#pg').value||0;
   $('#pcalc').innerHTML=`<div><span>Taxa do jogo</span><b>${TAXA*100}% de cada venda</b></div>`
    +(pg>0?`<div><span>Venda por 💎 ${nf(pg)}</span><span>taxa −${nf(g.t)} 💎</span></div><div class="rc"><span>Você recebe</span><span>💎 ${nf(g.l)}</span></div>`:'')
-   +(pc>0?`<div><span>Venda por 🪙 ${nf(pc)}</span><span>taxa −${nf(c.t)} 🪙</span></div><div class="rc"><span>Você recebe</span><span>🪙 ${nf(c.l)}</span></div>`:'')
-   +(pg>0||pc>0?'':'<div style="color:#ff8b8b">Defina um preço em 💎 ou 🪙.</div>')
-   +`<div style="border-top:1px solid var(--ln);padding-top:6px"><span>Valor para publicar</span><b>${cst<BASE[sl]&&cst?`<s>${BASE[sl]}</s> `:''}${cst?'💎 '+cst:'Grátis'}</b></div>`+(emPromo()&&cst?'<div style="color:#ff8b8b">🎄 Natal: 67% OFF, só até 31/12</div>':'')};
- $('#pg').oninput=$('#pc').oninput=up;up();
+   +(pg>=20&&pg<=80&&Number.isInteger(pg)?'':'<div style="color:#ff8b8b">O preço deve ser de 20 a 80 💎.</div>')
+   +`<div style="border-top:1px solid var(--ln);padding-top:6px"><span>Valor para publicar</span><b>${cst<BASE[sl]&&cst?`<s>${BASE[sl]}</s> `:''}${cst?'💎 '+cst:'Grátis'}</b></div>`+(emPromo()&&cst?'<div style="color:#ff8b8b">🎆 Fim de Ano: 40% OFF, só até 31/12</div>':'')};
+ const TAB={camiseta:25,blusa:35,calca:35,cara:20,chapeu:40,cabelo:45,chapeu_cabelo:60,oculos:25,mascara:35,acess:30,asas:80,mochila:45,capa:50,cauda:45,outro_corpo:30};let manual=false;const sugerir=k=>{if(!manual){$('#pg').value=TAB[k]||TAB[sl]||20;up()}};$('#pg').oninput=()=>{manual=true;up()};sugerir(sl);if($('#pt'))$('#pt').addEventListener('change',e=>sugerir(e.target.value));
  $('#px').onclick=()=>pb.classList.remove('on');
  $('#ps').onclick=()=>enviar(P)}
 async function enviar(P){const er=$('#pe'),b=$('#ps');er.className='er';er.textContent='';let pago=0,url,cst=0;
- try{const nome=$('#pn').value.trim().replace(/\s+/g,' ').slice(0,24),desc=$('#pd').value.trim().replace(/[<>]/g,' ').slice(0,140),pg=Math.min(PMAX,Math.max(0,Math.floor(+$('#pg').value||0))),pc=Math.min(PMAX*GR,Math.max(0,Math.floor(+$('#pc').value||0)));
-  if(nome.length<2)throw Error('Dê um nome para a roupa.');if(!pg&&!pc)throw Error('Defina um preço.');if($('#pt')&&!$('#pt').value)throw Error('Escolha o que é esse acessório.');
+ try{const nome=$('#pn').value.trim().replace(/\s+/g,' ').slice(0,24),desc=$('#pd').value.trim().replace(/[<>]/g,' ').slice(0,140),pg=+$('#pg').value,pc=0,tg=[...new Set($('#ptg').value.toLowerCase().split(',').map(t=>t.replace(/[^a-z0-9à-ú ]/g,'').trim().slice(0,16)).filter(Boolean))].slice(0,5).join(',');
+  if(nome.length<2)throw Error('Dê um nome para a roupa.');if(!Number.isInteger(pg)||pg<20||pg>80)throw Error('O preço deve ser de 20 a 80 💎.');if($('#pt')&&!$('#pt').value)throw Error('Escolha o que é esse acessório.');
   $('#nm').value=nome;const d=window.__ocs.payload();if($('#pt')){d.tipo=$('#pt').value;d.tipoNome=$('#pt').selectedOptions[0].textContent}const json=JSON.stringify(d);
   if(json.length>MAXB)throw Error('Muito grande ('+(json.length/1024|0)+' KB). Máximo '+(MAXB/1024|0)+' KB: simplifique a textura.');
-  cst=preco(d.slot);b.disabled=true;er.className='er ok';er.textContent='Publicando…';
+  cst=preco(slotAtual());b.disabled=true;er.className='er ok';er.textContent='Publicando…';
   {const bn=await fetch(`${FBU}/banidos/${encodeURIComponent(P.uid)}?key=${FKEY}`).catch(()=>null);if(bn&&bn.ok)throw Error('Sua conta está suspensa do Studio (Termos de Serviço).')}
   url=`${FBU}/Players%201.7/${encodeURIComponent(P.uid)}`;
   if(cst>0){const r=await fetch(`${url}?key=${FKEY}`,{cache:'no-store'});if(!r.ok)throw Error('Não consegui ler seus diamantes ('+r.status+')');
@@ -917,10 +919,12 @@ async function enviar(P){const er=$('#pe'),b=$('#ps');er.className='er';er.textC
    if(g<cst){er.className='er';er.innerHTML=`⚠ Você não tem diamantes suficientes: precisa de 💎 ${nf(cst)} e tem 💎 ${nf(g)}.<br>Os diamantes são comprados no jogo: <a data-os href="${osUrl()}" target="_blank" rel="noopener" style="color:#6be6a4">abrir o site oficial</a>`;b.disabled=false;return}
    pd[GK(pd)]=g-cst;const w=await fetch(`${url}?key=${FKEY}&updateMask.fieldPaths=dados&currentDocument.updateTime=${encodeURIComponent(doc.updateTime)}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{dados:sv(JSON.stringify(pd))}})});
    if(!w.ok)throw Error('Sua conta mudou agora há pouco. Tente de novo.');pago=1}
-  const id='c_'+Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),th=window.__ocs.thumb(),H={'Content-Type':'application/json'},rar=(()=>{const g=pg||pc/GR;return g<50?0:g<150?1:g<400?2:3})();
+  const id='c_'+Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),th=window.__ocs.thumb(),H={'Content-Type':'application/json'},rar=0;
   const w1=await fetch(`${FBU}/oficina_dados/${id}?key=${FKEY}&currentDocument.exists=false`,{method:'PATCH',headers:H,body:JSON.stringify({fields:{d:sv(json),th:sv(th),autor:sv(P.uid)}})});
   const w2=w1.ok&&await fetch(`${FBU}/oficina_itens/${id}?key=${FKEY}&currentDocument.exists=false`,{method:'PATCH',headers:H,body:JSON.stringify({fields:{autor:sv(P.uid),autorNome:sv(P.nome),slot:sv(d.slot),nome:sv(d.n),tipo:sv(d.k),subtipo:sv(d.tipo||''),subtipoNome:sv(d.tipoNome||''),modo:sv('venda'),rar:iv(rar),lb:{booleanValue:false},pg:iv(pg),pc:iv(pc),vendas:iv(0),denuncias:iv(0),status:sv('ativo'),th:sv(th),ts:iv(Date.now()),pub:iv(cst),desc:sv(desc)}})});
   if(!w1.ok||!w2.ok)throw Error('Falha ao publicar no catálogo');
+  const sub=d.slot==='chapeu'?({cabelo:'cabelo',chapeu_cabelo:'ambos'}[d.tipo]||'chapeu'):'';
+  if(tg||sub)await fetch(`${FBU}/oficina_itens/${id}?key=${FKEY}&updateMask.fieldPaths=tags&updateMask.fieldPaths=sub`,{method:'PATCH',headers:H,body:JSON.stringify({fields:{tags:sv(tg),sub:sv(sub)}})}).catch(()=>{});
   const g=calc(pg),c=calc(pc);
   box.innerHTML=`<h2>✔ Publicado no catálogo!</h2><p><b>${E(nome)}</b>${d.tipoNome?' ('+E(d.tipoNome)+')':''} já está à venda no Open Sea.</p>${cst?`<p>Custo: 💎 ${nf(cst)}</p>`:''}<div class="calc">${pg?`<div><span>Preço</span><b>💎 ${nf(pg)}</b></div><div class="rc"><span>Você recebe por venda</span><span>💎 ${nf(g.l)}</span></div>`:''}${pc?`<div><span>Preço</span><b>🪙 ${nf(pc)}</b></div><div class="rc"><span>Você recebe por venda</span><span>🪙 ${nf(c.l)}</span></div>`:''}</div>
    <div class="row"><a class="btn lk" data-os href="${osUrl()}">⚓ Abrir Open Sea</a><button class="btn" id="px">Fechar</button></div>`;
